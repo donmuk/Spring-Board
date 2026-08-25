@@ -6,8 +6,8 @@
 		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
 		<!-- 부가적인 테마 -->
 		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
-
 	 	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+	 	<link rel="stylesheet" href="/examples/media/expand_style.css">
 
 	 	<title>게시판</title>
 	</head>
@@ -71,7 +71,8 @@
 								</tr>
 								<tr>
 									<td>
-										<label for="content">내용</label><textarea id="content" name="content" class="chk" title="내용을 입력하세요."></textarea>
+										<label for="content">내용</label>
+										<textarea id="content" name="content" class="chk" title="내용을 입력하세요."></textarea>
 									</td>
 								</tr>
 								<tr>
