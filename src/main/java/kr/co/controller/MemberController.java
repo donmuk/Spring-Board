@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -36,24 +37,35 @@ public class MemberController {
 
 	// 회원가입 post
 	@RequestMapping(value = "/register", method = RequestMethod.POST)
-	public String postRegister(MemberVO vo) throws Exception {
+	public String postRegister(MemberVO vo, Model model) throws Exception {
 		logger.info("post register");
-		int result = service.idChk(vo);
-		try {
-			if(result == 1) {
-				return "/member/register";
-			}else if(result == 0) {
-				String inputPass = vo.getUserPass();
-				String pwd = pwdEncoder.encode(inputPass);
-				vo.setUserPass(pwd);
 
-				service.register(vo);
-			}
-			// 요기에서~ 입력된 아이디가 존재한다면 -> 다시 회원가입 페이지로 돌아가기
-			// 존재하지 않는다면 -> register
-		} catch (Exception e) {
-			throw new RuntimeException();
+		String userId = vo.getUserId() == null ? "" : vo.getUserId().trim();
+		String userName = vo.getUserName() == null ? "" : vo.getUserName().trim();
+		String userPass = vo.getUserPass();
+		vo.setUserId(userId);
+		vo.setUserName(userName);
+
+		model.addAttribute("memberVO", vo);
+		if (!userId.matches("[A-Za-z0-9_]{4,20}")) {
+			model.addAttribute("registerError", "아이디는 영문, 숫자, 밑줄을 사용해 4~20자로 입력해 주세요.");
+			return "member/register";
 		}
+		if (userPass == null || userPass.length() < 8 || userPass.length() > 72) {
+			model.addAttribute("registerError", "비밀번호는 8~72자로 입력해 주세요.");
+			return "member/register";
+		}
+		if (userName.isEmpty() || userName.length() > 30) {
+			model.addAttribute("registerError", "이름은 30자 이내로 입력해 주세요.");
+			return "member/register";
+		}
+		if (service.idChk(vo) > 0) {
+			model.addAttribute("registerError", "이미 사용 중인 아이디입니다.");
+			return "member/register";
+		}
+
+		vo.setUserPass(pwdEncoder.encode(userPass));
+		service.register(vo);
 		return "redirect:/";
 	}
 
