@@ -16,7 +16,7 @@
     <aside class="global-sidebar" aria-labelledby="global-menu-title">
         <h2 class="global-sidebar__title" id="global-menu-title">메뉴</h2>
         <nav class="tree-menu" aria-label="서비스 메뉴">
-            <details ${isBoardPage ? 'open' : ''}>
+            <details data-menu-group="board" ${isBoardPage ? 'open' : ''}>
                 <summary>게시판 관리</summary>
                 <div class="tree-menu__children">
                     <a href="${contextPath}/board/list"
@@ -27,7 +27,7 @@
                        ${isWritePage ? 'aria-current="page"' : ''}>새 글 작성</a>
                 </div>
             </details>
-            <details ${isMemberPage ? 'open' : ''}>
+            <details data-menu-group="member" ${isMemberPage ? 'open' : ''}>
                 <summary>회원 관리</summary>
                 <div class="tree-menu__children">
                     <a href="${memberUpdatePath}"
@@ -38,7 +38,7 @@
                        ${currentUri eq memberDeletePath ? 'aria-current="page"' : ''}>회원 탈퇴</a>
                 </div>
             </details>
-            <details ${currentUri eq dashboardPath ? 'open' : ''}>
+            <details data-menu-group="account" ${currentUri eq dashboardPath ? 'open' : ''}>
                 <summary>계정</summary>
                 <div class="tree-menu__children">
                     <a href="${dashboardPath}"

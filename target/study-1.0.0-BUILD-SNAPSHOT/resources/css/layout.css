@@ -59,6 +59,7 @@
 .tree-menu summary::before { content: "›"; display: inline-block; width: 18px; color: var(--primary); transition: transform .18s ease; }
 .tree-menu details[open] > summary::before { transform: rotate(90deg); }
 .tree-menu summary:hover, .tree-menu summary:focus-visible { color: var(--primary); background: #edf6f4; outline: none; }
+.tree-menu details[open] > summary { color: var(--primary); background: #edf6f4; }
 .tree-menu__children { margin: 3px 0 8px 19px; padding-left: 10px; border-left: 1px solid var(--line); }
 .tree-menu__children a { display: block; padding: 8px 10px; border-radius: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .tree-menu__children a:hover, .tree-menu__children a:focus-visible { color: var(--primary); background: #f1f8f7; outline: none; }
