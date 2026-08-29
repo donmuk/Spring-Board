@@ -4,6 +4,25 @@
 .validation-message.is-success { color: var(--primary); }
 .validation-message.is-error { color: var(--danger); }
 
+.global-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 30;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+}
+.global-header-spacer { height: 64px; }
+.global-header__actions { display: flex; align-items: center; gap: 10px; }
+.global-header__user { margin-right: 4px; color: var(--muted); font-size: 13px; }
+
 .global-sidebar {
     position: fixed;
     top: 64px;
@@ -43,6 +62,13 @@
 .tree-menu__children { margin: 3px 0 8px 19px; padding-left: 10px; border-left: 1px solid var(--line); }
 .tree-menu__children a { display: block; padding: 8px 10px; border-radius: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .tree-menu__children a:hover, .tree-menu__children a:focus-visible { color: var(--primary); background: #f1f8f7; outline: none; }
+.tree-menu__children a.is-active {
+    color: #fff;
+    background: var(--primary);
+    box-shadow: 0 4px 10px rgba(22, 114, 102, .18);
+}
+.tree-menu__children a.is-active:hover,
+.tree-menu__children a.is-active:focus-visible { color: #fff; background: var(--primary-dark); }
 .workspace { min-width: 0; grid-column: 2; }
 .workspace-hero { padding: 32px; border: 1px solid #d5e7e3; border-radius: var(--radius); background: linear-gradient(135deg, #f1f8f7 0%, #fff 70%); }
 .workspace-hero h1 { margin: 0; font-size: 30px; line-height: 1.35; }
@@ -72,4 +98,9 @@
     .app-footer__inner { padding-top: 18px; padding-bottom: 18px; align-items: flex-start; flex-direction: column; }
     .global-sidebar { position: static; width: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
     .global-sidebar ~ .page-shell--with-sidebar { width: calc(100% - 28px); margin-right: auto; margin-left: auto; }
+    .global-header { height: 58px; padding-right: 14px; padding-left: 14px; }
+    .global-header-spacer { height: 58px; }
+    .global-header__user { display: none; }
+    .global-header__actions .button:first-of-type { display: none; }
+    .global-sidebar { top: 58px; }
 }

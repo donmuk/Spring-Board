@@ -12,43 +12,10 @@
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
     <div class="app-layout">
-        <header class="app-header">
-            <div class="app-header__inner">
-                <a class="brand" href="${contextPath}/">Spring Board</a>
-                <div class="app-user">
-                    <span><strong><c:out value="${member.userId}" /></strong>님, 안녕하세요.</span>
-                    <a class="button button--small" href="${contextPath}/member/logout">로그아웃</a>
-                </div>
-            </div>
-        </header>
+        <%@ include file="common/header.jsp" %>
 
         <div class="app-middle">
-            <aside class="sidebar" aria-labelledby="menu-title">
-                <h2 class="sidebar__title" id="menu-title">메뉴</h2>
-                <nav class="tree-menu" aria-label="서비스 메뉴">
-                    <details open>
-                        <summary>게시판 관리</summary>
-                        <div class="tree-menu__children">
-                            <a href="${contextPath}/board/list">게시글 목록</a>
-                            <a href="${contextPath}/board/writeView">새 글 작성</a>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>회원 관리</summary>
-                        <div class="tree-menu__children">
-                            <a href="${contextPath}/member/memberUpdateView">회원정보 수정</a>
-                            <a href="${contextPath}/member/memberDeleteView">회원 탈퇴</a>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>계정</summary>
-                        <div class="tree-menu__children">
-                            <a href="${contextPath}/">대시보드</a>
-                            <a href="${contextPath}/member/logout">로그아웃</a>
-                        </div>
-                    </details>
-                </nav>
-            </aside>
+            <%@ include file="common/sidebar.jsp" %>
 
             <main class="workspace">
                 <section class="workspace-hero">

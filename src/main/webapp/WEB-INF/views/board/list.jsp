@@ -12,22 +12,7 @@
 </head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
-    <header class="site-header">
-        <div class="site-header__inner">
-            <a class="brand" href="${contextPath}/">Spring Board</a>
-            <nav class="site-nav" aria-label="주요 메뉴">
-                <c:if test="${member != null}">
-                    <span class="site-nav__user"><c:out value="${member.userId}" />님, 안녕하세요.</span>
-                </c:if>
-                <a href="${contextPath}/board/list" aria-current="page">게시판</a>
-                <a href="${contextPath}/board/writeView">글 작성</a>
-                <c:choose>
-                    <c:when test="${member != null}"><a href="${contextPath}/member/logout">로그아웃</a></c:when>
-                    <c:otherwise><a href="${contextPath}/">로그인</a></c:otherwise>
-                </c:choose>
-            </nav>
-        </div>
-    </header>
+    <%@ include file="../common/header.jsp" %>
     <%@ include file="../common/sidebar.jsp" %>
 
     <main class="page-shell page-shell--with-sidebar">

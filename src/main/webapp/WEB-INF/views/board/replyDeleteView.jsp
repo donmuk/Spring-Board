@@ -18,15 +18,7 @@
         <c:param name="searchType" value="${scri.searchType}" />
         <c:param name="keyword" value="${scri.keyword}" />
     </c:url>
-    <header class="site-header">
-        <div class="site-header__inner">
-            <a class="brand" href="${contextPath}/">Spring Board</a>
-            <nav class="site-nav" aria-label="주요 메뉴">
-                <a href="${contextPath}/board/list">게시판</a>
-                <a href="${readUrl}">게시글 보기</a>
-            </nav>
-        </div>
-    </header>
+    <%@ include file="../common/header.jsp" %>
     <%@ include file="../common/sidebar.jsp" %>
     <main class="page-shell page-shell--narrow page-shell--with-sidebar">
         <div class="page-heading">
