@@ -105,8 +105,8 @@ public class BoardController {
 	public String update(BoardVO boardVO, 
 						 @ModelAttribute("scri") SearchCriteria scri, 
 						 RedirectAttributes rttr,
-						 @RequestParam(value="fileNoDel[]") String[] files,
-						 @RequestParam(value="fileNameDel[]") String[] fileNames,
+						 @RequestParam(value="fileNoDel[]", required=false) String[] files,
+						 @RequestParam(value="fileNameDel[]", required=false) String[] fileNames,
 						 MultipartHttpServletRequest mpRequest) throws Exception {
 		logger.info("update");
 		service.update(boardVO, files, fileNames, mpRequest);

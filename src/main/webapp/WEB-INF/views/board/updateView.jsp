@@ -1,144 +1,164 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<html>
-	<head>
-		<!-- 합쳐지고 최소화된 최신 CSS -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
-		<!-- 부가적인 테마 -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>글 수정 | Spring Board</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
+</head>
+<body>
+    <c:set var="contextPath" value="${pageContext.request.contextPath}" />
+    <c:url var="cancelUrl" value="/board/readView">
+        <c:param name="bno" value="${update.bno}" />
+        <c:param name="page" value="${scri.page}" />
+        <c:param name="perPageNum" value="${scri.perPageNum}" />
+        <c:param name="searchType" value="${scri.searchType}" />
+        <c:param name="keyword" value="${scri.keyword}" />
+    </c:url>
 
-	 	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="${contextPath}/">Spring Board</a>
+            <nav class="site-nav" aria-label="주요 메뉴">
+                <c:if test="${member != null}">
+                    <span class="site-nav__user"><c:out value="${member.userId}" />님, 안녕하세요.</span>
+                </c:if>
+                <a href="${contextPath}/board/list">게시판</a>
+                <a href="${cancelUrl}">게시글 보기</a>
+                <c:choose>
+                    <c:when test="${member != null}"><a href="${contextPath}/member/logout">로그아웃</a></c:when>
+                    <c:otherwise><a href="${contextPath}/">로그인</a></c:otherwise>
+                </c:choose>
+            </nav>
+        </div>
+    </header>
 
-	 	<title>게시판</title>
-	</head>
-	<script type="text/javascript">
-		$(document).ready(function(){
-			var formObj = $("form[name='updateForm']");
+    <main class="page-shell page-shell--narrow">
+        <div class="page-heading">
+            <p class="eyebrow">Edit post</p>
+            <h1>게시글 수정</h1>
+            <p>게시글 내용과 첨부파일을 수정할 수 있습니다.</p>
+        </div>
 
-			$(document).on("click","#fileDel", function(){
-				$(this).parent().remove();
-			})
+        <section class="panel" aria-labelledby="update-title">
+            <div class="panel__header"><h2 id="update-title">게시글 정보</h2></div>
+            <div class="panel__body">
+                <form id="updateForm" method="post" action="${contextPath}/board/update" enctype="multipart/form-data">
+                    <input type="hidden" name="bno" value="<c:out value='${update.bno}' />">
+                    <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
+                    <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">
+                    <input type="hidden" name="searchType" value="<c:out value='${scri.searchType}' />">
+                    <input type="hidden" name="keyword" value="<c:out value='${scri.keyword}' />">
+                    <div id="deletedFiles"></div>
 
-			fn_addFile();
+                    <div class="field">
+                        <label for="title">제목</label>
+                        <input class="input" type="text" id="title" name="title"
+                               value="<c:out value='${update.title}' />" maxlength="200" required>
+                    </div>
+                    <div class="field">
+                        <label for="content">내용</label>
+                        <textarea class="textarea" id="content" name="content" maxlength="10000" required><c:out value="${update.content}" /></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="writer">작성자</label>
+                        <input class="input" type="text" id="writer" name="writer"
+                               value="<c:out value='${update.writer}' />" readonly>
+                    </div>
+                    <div class="field">
+                        <label>작성일</label>
+                        <p class="field-hint"><fmt:formatDate value="${update.regdate}" pattern="yyyy-MM-dd HH:mm" /></p>
+                    </div>
 
-			$(".cancel_btn").on("click", function(){
-				event.preventDefault();
-				location.href = "/board/readView?bno=${update.bno}"
-					   + "&page=${scri.page}"
-					   + "&perPageNum=${scri.perPageNum}"
-					   + "&searchType=${scri.searchType}"
-					   + "&keyword=${scri.keyword}";
-			})
+                    <div class="field">
+                        <label>첨부파일</label>
+                        <div id="existingFileList">
+                            <c:choose>
+                                <c:when test="${empty file}">
+                                    <p class="field-hint" id="emptyFileMessage">등록된 첨부파일이 없습니다.</p>
+                                </c:when>
+                                <c:otherwise>
+                                    <c:forEach var="attachedFile" items="${file}">
+                                        <div class="file-row existing-file"
+                                             data-file-no="<c:out value='${attachedFile.FILE_NO}' />"
+                                             data-file-name="<c:out value='${attachedFile.ORG_FILE_NAME}' />">
+                                            <span><c:out value="${attachedFile.ORG_FILE_NAME}" /> (<c:out value="${attachedFile.FILE_SIZE}" /> bytes)</span>
+                                            <button class="button button--small button--danger remove-existing-file" type="button">삭제</button>
+                                        </div>
+                                    </c:forEach>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                        <div id="newFileList"></div>
+                        <button class="button button--small" type="button" id="addFileButton">새 파일 추가</button>
+                    </div>
 
-			$(".update_btn").on("click", function(){
-				if(fn_valiChk()){
-					return false;
-				}
-				formObj.attr("action", "/board/update");
-				formObj.attr("method", "post");
-				formObj.submit();
-			})
-		})
+                    <div class="button-row button-row--end">
+                        <a class="button" href="${cancelUrl}">취소</a>
+                        <button class="button button--primary" type="submit" id="submitButton">변경사항 저장</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
 
-		function fn_valiChk(){
-			var updateForm = $("form[name='updateForm'] .chk").length;
-			for(var i = 0; i<updateForm; i++){
-				if($(".chk").eq(i).val() == "" || $(".chk").eq(i).val() == null){
-					alert($(".chk").eq(i).attr("title"));
-					return true;
-				}
-			}
-		}
- 		function fn_addFile(){
-			var fileIndex = 1;
-			//$("#fileIndex").append("<div><input type='file' style='float:left;' name='file_"+(fileIndex++)+"'>"+"<button type='button' style='float:right;' id='fileAddBtn'>"+"추가"+"</button></div>");
-			$(".fileAdd_btn").on("click", function(){
-				$("#fileIndex").append("<div><input type='file' style='float:left;' name='file_"+(fileIndex++)+"'>"+"</button>"+"<button type='button' style='float:right;' id='fileDelBtn'>"+"삭제"+"</button></div>");
-			});
-			$(document).on("click","#fileDelBtn", function(){
-				$(this).parent().remove();
+    <footer class="site-footer">Spring Board</footer>
+    <script>
+        (function () {
+            'use strict';
+            var form = document.getElementById('updateForm');
+            var deletedFiles = document.getElementById('deletedFiles');
+            var newFileList = document.getElementById('newFileList');
+            var addFileButton = document.getElementById('addFileButton');
+            var submitButton = document.getElementById('submitButton');
+            var fileIndex = 0;
 
-			});
-		}
- 		var fileNoArry = new Array();
- 		var fileNameArry = new Array();
- 		function fn_del(value, name){
+            document.querySelectorAll('.remove-existing-file').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var row = button.closest('.existing-file');
+                    var fileNoInput = document.createElement('input');
+                    var fileNameInput = document.createElement('input');
 
- 			fileNoArry.push(value);
- 			fileNameArry.push(name);
- 			$("#fileNoDel").attr("value", fileNoArry);
- 			$("#fileNameDel").attr("value", fileNameArry);
- 		}
-	</script>
+                    fileNoInput.type = 'hidden';
+                    fileNoInput.name = 'fileNoDel[]';
+                    fileNoInput.value = row.dataset.fileNo;
+                    fileNameInput.type = 'hidden';
+                    fileNameInput.name = 'fileNameDel[]';
+                    fileNameInput.value = row.dataset.fileName;
+                    deletedFiles.appendChild(fileNoInput);
+                    deletedFiles.appendChild(fileNameInput);
+                    row.remove();
+                });
+            });
 
-	<!-- 화면 시작 -->
-	<body>
-		<div id="root">
-			<header>
-				<h1> 게시판</h1>
-			</header>
-			<hr />
+            addFileButton.addEventListener('click', function () {
+                var row = document.createElement('div');
+                var input = document.createElement('input');
+                var removeButton = document.createElement('button');
 
-			<div>
-				<%@include file="nav.jsp" %>
-			</div>
-			<hr />
+                row.className = 'file-row';
+                input.type = 'file';
+                input.name = 'file_' + fileIndex++;
+                input.setAttribute('aria-label', '새 첨부파일 선택');
+                removeButton.type = 'button';
+                removeButton.className = 'button button--small';
+                removeButton.textContent = '삭제';
+                removeButton.addEventListener('click', function () { row.remove(); });
 
-			<section id="container">
-				<form name="updateForm" role="form" method="post" action="/board/update" enctype="multipart/form-data">
-					<input type="hidden" name="bno" value="${update.bno}" readonly="readonly"/>
-					<input type="hidden" id="page" name="page" value="${scri.page}">
-					<input type="hidden" id="perPageNum" name="perPageNum" value="${scri.perPageNum}">
-					<input type="hidden" id="searchType" name="searchType" value="${scri.searchType}">
-					<input type="hidden" id="keyword" name="keyword" value="${scri.keyword}">
-					<input type="hidden" id="fileNoDel" name="fileNoDel[]" value="">
-					<input type="hidden" id="fileNameDel" name="fileNameDel[]" value="">
-					<table>
-						<tbody>
-							<tr>
-								<td>
-									<label for="title">제목</label><input type="text" id="title" name="title" value="${update.title}" class="chk" title="제목을 입력하세요."/>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									<label for="content">내용</label><textarea id="content" name="content" class="chk" title="내용을 입력하세요."><c:out value="${update.content}" /></textarea>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									<label for="writer">작성자</label><input type="text" id="writer" name="writer" value="${update.writer}" readonly="readonly"/>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									<label for="regdate">작성날짜</label>
-									<fmt:formatDate value="${update.regdate}" pattern="yyyy-MM-dd"/>
-								</td>
-							</tr>
-							<tr>
-								<td id="fileIndex">
-									<c:forEach var="file" items="${file}" varStatus="var">
-									<div>
-										<input type="hidden" id="FILE_NO" name="FILE_NO_${var.index}" value="${file.FILE_NO }">
-										<input type="hidden" id="FILE_NAME" name="FILE_NAME" value="FILE_NO_${var.index}">
-										<a href="#" id="fileName" onclick="return false;">${file.ORG_FILE_NAME}</a>(${file.FILE_SIZE}kb)
-										<button id="fileDel" onclick="fn_del('${file.FILE_NO}','FILE_NO_${var.index}');" type="button">삭제</button><br>
-									</div>
-									</c:forEach>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<div>
-						<button type="button" class="update_btn">저장</button>
-						<button type="button" class="cancel_btn">취소</button>
-						<button type="button" class="fileAdd_btn">파일추가</button>
-					</div>
-				</form>
-			</section>
-			<hr />
-		</div>
-	</body>
+                row.appendChild(input);
+                row.appendChild(removeButton);
+                newFileList.appendChild(row);
+            });
+
+            form.addEventListener('submit', function () {
+                if (!form.checkValidity()) return;
+                submitButton.disabled = true;
+                submitButton.textContent = '저장 중...';
+            });
+        }());
+    </script>
+</body>
 </html>

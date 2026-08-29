@@ -1,107 +1,125 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<html>
-	<head>
-		<!-- 합쳐지고 최소화된 최신 CSS -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
-		<!-- 부가적인 테마 -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
-	 	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-	 	<link rel="stylesheet" href="/examples/media/expand_style.css">
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>글 작성 | Spring Board</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
+</head>
+<body>
+    <c:set var="contextPath" value="${pageContext.request.contextPath}" />
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="${contextPath}/">Spring Board</a>
+            <nav class="site-nav" aria-label="주요 메뉴">
+                <c:if test="${member != null}">
+                    <span class="site-nav__user"><c:out value="${member.userId}" />님, 안녕하세요.</span>
+                </c:if>
+                <a href="${contextPath}/board/list">게시판</a>
+                <c:choose>
+                    <c:when test="${member != null}"><a href="${contextPath}/member/logout">로그아웃</a></c:when>
+                    <c:otherwise><a href="${contextPath}/">로그인</a></c:otherwise>
+                </c:choose>
+            </nav>
+        </div>
+    </header>
 
-	 	<title>게시판</title>
-	</head>
-	<script type="text/javascript">
-		$(document).ready(function(){
-			var formObj = $("form[name='writeForm']");
-			$(".write_btn").on("click", function(){
-				if(fn_valiChk()){
-					return false;
-				}
-				formObj.attr("action", "/board/write");
-				formObj.attr("method", "post");
-				formObj.submit();
-			});
-			fn_addFile();
-		})
-		function fn_valiChk(){
-			var regForm = $("form[name='writeForm'] .chk").length;
-			for(var i = 0; i<regForm; i++){
-				if($(".chk").eq(i).val() == "" || $(".chk").eq(i).val() == null){
-					alert($(".chk").eq(i).attr("title"));
-					return true;
-				}
-			}
-		}
-		function fn_addFile(){
-			var fileIndex = 1;
-			//$("#fileIndex").append("<div><input type='file' style='float:left;' name='file_"+(fileIndex++)+"'>"+"<button type='button' style='float:right;' id='fileAddBtn'>"+"추가"+"</button></div>");
-			$(".fileAdd_btn").on("click", function(){
-				$("#fileIndex").append("<div><input type='file' style='float:left;' name='file_"+(fileIndex++)+"'>"+"</button>"+"<button type='button' style='float:right;' id='fileDelBtn'>"+"삭제"+"</button></div>");
-			});
-			$(document).on("click","#fileDelBtn", function(){
-				$(this).parent().remove();
+    <main class="page-shell page-shell--narrow">
+        <div class="page-heading">
+            <p class="eyebrow">New post</p>
+            <h1>새 글 작성</h1>
+            <p>제목과 내용을 입력해 새로운 이야기를 남겨보세요.</p>
+        </div>
 
-			});
-		}
-	</script>
+        <c:choose>
+            <c:when test="${member != null}">
+                <section class="panel" aria-labelledby="write-title">
+                    <div class="panel__header"><h2 id="write-title">게시글 정보</h2></div>
+                    <div class="panel__body">
+                        <form id="writeForm" method="post" action="${contextPath}/board/write" enctype="multipart/form-data">
+                            <div class="field">
+                                <label for="title">제목</label>
+                                <input class="input" type="text" id="title" name="title" maxlength="200"
+                                       placeholder="제목을 입력하세요" required autofocus>
+                            </div>
+                            <div class="field">
+                                <label for="content">내용</label>
+                                <textarea class="textarea" id="content" name="content" maxlength="10000"
+                                          placeholder="내용을 입력하세요" required></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="writer">작성자</label>
+                                <input class="input" type="text" id="writer" name="writer"
+                                       value="<c:out value='${member.userId}' />" readonly>
+                            </div>
+                            <div class="field">
+                                <label>첨부파일</label>
+                                <p class="field-hint">필요한 파일을 추가할 수 있습니다. 비어 있는 항목은 저장되지 않습니다.</p>
+                                <div id="fileList"></div>
+                                <button class="button button--small" type="button" id="addFileButton">파일 추가</button>
+                            </div>
+                            <div class="button-row button-row--end">
+                                <a class="button" href="${contextPath}/board/list">취소</a>
+                                <button class="button button--primary" type="submit" id="submitButton">작성 완료</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </c:when>
+            <c:otherwise>
+                <section class="panel">
+                    <div class="panel__body">
+                        <p class="notice">게시글은 로그인한 회원만 작성할 수 있습니다.</p>
+                        <div class="button-row button-row--end">
+                            <a class="button" href="${contextPath}/board/list">목록으로</a>
+                            <a class="button button--primary" href="${contextPath}/">로그인</a>
+                        </div>
+                    </div>
+                </section>
+            </c:otherwise>
+        </c:choose>
+    </main>
 
-	<!-- 화면 시작 -->
-	<body>
-		<div id="root">
-			<header>
-				<h1> 게시판</h1>
-			</header>
-			<hr />
+    <footer class="site-footer">Spring Board</footer>
+    <c:if test="${member != null}">
+        <script>
+            (function () {
+                'use strict';
+                var form = document.getElementById('writeForm');
+                var fileList = document.getElementById('fileList');
+                var addFileButton = document.getElementById('addFileButton');
+                var submitButton = document.getElementById('submitButton');
+                var fileIndex = 0;
 
-			<div>
-				<%@include file="nav.jsp" %>
-			</div>
-			<hr />
+                function addFileInput() {
+                    var row = document.createElement('div');
+                    var input = document.createElement('input');
+                    var removeButton = document.createElement('button');
 
-			<section id="container">
-				<form name="writeForm" method="post" action="/board/write" enctype="multipart/form-data">
-					<table>
-						<tbody>
-							<c:if test="${member.userId != null}">
-								<tr>
-									<td>
-										<label for="title">제목</label><input type="text" id="title" name="title" class="chk" title="제목을 입력하세요."/>
-									</td>
-								</tr>
-								<tr>
-									<td>
-										<label for="content">내용</label>
-										<textarea id="content" name="content" class="chk" title="내용을 입력하세요."></textarea>
-									</td>
-								</tr>
-								<tr>
-									<td>
-										<label for="writer">작성자</label><input type="text" id="writer" name="writer" class="chk" title="작성자를 입력하세요." value="${member.userId}" />
-									</td>
-								</tr>
-								<tr>
-								<tr>
-									<td id="fileIndex">
-									</td>
-								</tr>
-								<tr>
-									<td>
-										<button class="write_btn" type="submit">작성</button>
-										<button class="fileAdd_btn" type="button">파일추가</button>
-									</td>
-								</tr>
-							</c:if>
-							<c:if test="${member.userId == null}">
-								<p>로그인 후에 작성하실 수 있습니다.</p>
-							</c:if>
+                    row.className = 'file-row';
+                    input.type = 'file';
+                    input.name = 'file_' + fileIndex++;
+                    input.setAttribute('aria-label', '첨부파일 선택');
+                    removeButton.type = 'button';
+                    removeButton.className = 'button button--small';
+                    removeButton.textContent = '삭제';
+                    removeButton.addEventListener('click', function () { row.remove(); });
 
-						</tbody>
-					</table>
-				</form>
+                    row.appendChild(input);
+                    row.appendChild(removeButton);
+                    fileList.appendChild(row);
+                }
 
-			</section>
-			<hr />
-		</div>
-	</body>
+                addFileButton.addEventListener('click', addFileInput);
+                form.addEventListener('submit', function () {
+                    if (!form.checkValidity()) return;
+                    submitButton.disabled = true;
+                    submitButton.textContent = '저장 중...';
+                });
+            }());
+        </script>
+    </c:if>
+</body>
 </html>
