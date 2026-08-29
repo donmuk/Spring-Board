@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>댓글 수정 | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css">
 </head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
@@ -26,7 +27,8 @@
             </nav>
         </div>
     </header>
-    <main class="page-shell page-shell--narrow">
+    <%@ include file="../common/sidebar.jsp" %>
+    <main class="page-shell page-shell--narrow page-shell--with-sidebar">
         <div class="page-heading">
             <p class="eyebrow">Edit reply</p>
             <h1>댓글 수정</h1>

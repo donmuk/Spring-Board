@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>게시판 | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css">
 </head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
@@ -27,8 +28,9 @@
             </nav>
         </div>
     </header>
+    <%@ include file="../common/sidebar.jsp" %>
 
-    <main class="page-shell">
+    <main class="page-shell page-shell--with-sidebar">
         <div class="page-heading">
             <p class="eyebrow">Spring MVC Board</p>
             <h1>게시판</h1>
