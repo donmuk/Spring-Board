@@ -34,7 +34,8 @@
                 <c:if test="${not empty memberError}">
                     <p class="notice notice--danger" role="alert"><c:out value="${memberError}" /></p>
                 </c:if>
-                <form id="memberDeleteForm" action="${contextPath}/member/memberDelete" method="post">
+                <form action="${contextPath}/member/memberDelete" method="post" data-common-form
+                      data-confirm="정말로 탈퇴하시겠습니까? 이 작업은 되돌릴 수 없습니다.">
                     <div class="field">
                         <label for="userId">아이디</label>
                         <input class="input" type="text" id="userId" value="<c:out value='${member.userId}' />" readonly>
@@ -50,28 +51,13 @@
                     </div>
                     <div class="button-row button-row--end">
                         <a class="button" href="${contextPath}/">취소</a>
-                        <button class="button button--danger" type="submit" id="deleteButton">회원 탈퇴</button>
+                        <button class="button button--danger" type="submit" data-submit-button data-submit-label="처리 중...">회원 탈퇴</button>
                     </div>
                 </form>
             </div>
         </section>
     </main>
     <footer class="site-footer">Spring Board</footer>
-    <script>
-        (function () {
-            'use strict';
-            var form = document.getElementById('memberDeleteForm');
-            var button = document.getElementById('deleteButton');
-            form.addEventListener('submit', function (event) {
-                if (!form.checkValidity()) return;
-                if (!window.confirm('정말로 탈퇴하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
-                    event.preventDefault();
-                    return;
-                }
-                button.disabled = true;
-                button.textContent = '처리 중...';
-            });
-        }());
-    </script>
+    <script src="${contextPath}/resources/js/common.js"></script>
 </body>
 </html>

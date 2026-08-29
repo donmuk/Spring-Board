@@ -38,7 +38,7 @@
                 <section class="panel" aria-labelledby="write-title">
                     <div class="panel__header"><h2 id="write-title">게시글 정보</h2></div>
                     <div class="panel__body">
-                        <form id="writeForm" method="post" action="${contextPath}/board/write" enctype="multipart/form-data">
+                        <form method="post" action="${contextPath}/board/write" enctype="multipart/form-data" data-common-form>
                             <div class="field">
                                 <label for="title">제목</label>
                                 <input class="input" type="text" id="title" name="title" maxlength="200"
@@ -58,11 +58,11 @@
                                 <label>첨부파일</label>
                                 <p class="field-hint">필요한 파일을 추가할 수 있습니다. 비어 있는 항목은 저장되지 않습니다.</p>
                                 <div id="fileList"></div>
-                                <button class="button button--small" type="button" id="addFileButton">파일 추가</button>
+                                <button class="button button--small" type="button" data-file-add data-file-target="#fileList">파일 추가</button>
                             </div>
                             <div class="button-row button-row--end">
                                 <a class="button" href="${contextPath}/board/list">취소</a>
-                                <button class="button button--primary" type="submit" id="submitButton">작성 완료</button>
+                                <button class="button button--primary" type="submit" data-submit-button data-submit-label="저장 중...">작성 완료</button>
                             </div>
                         </form>
                     </div>
@@ -83,43 +83,8 @@
     </main>
 
     <footer class="site-footer">Spring Board</footer>
+    <script src="${contextPath}/resources/js/common.js"></script>
     <c:if test="${member != null}">
-        <script>
-            (function () {
-                'use strict';
-                var form = document.getElementById('writeForm');
-                var fileList = document.getElementById('fileList');
-                var addFileButton = document.getElementById('addFileButton');
-                var submitButton = document.getElementById('submitButton');
-                var fileIndex = 0;
-
-                function addFileInput() {
-                    var row = document.createElement('div');
-                    var input = document.createElement('input');
-                    var removeButton = document.createElement('button');
-
-                    row.className = 'file-row';
-                    input.type = 'file';
-                    input.name = 'file_' + fileIndex++;
-                    input.setAttribute('aria-label', '첨부파일 선택');
-                    removeButton.type = 'button';
-                    removeButton.className = 'button button--small';
-                    removeButton.textContent = '삭제';
-                    removeButton.addEventListener('click', function () { row.remove(); });
-
-                    row.appendChild(input);
-                    row.appendChild(removeButton);
-                    fileList.appendChild(row);
-                }
-
-                addFileButton.addEventListener('click', addFileInput);
-                form.addEventListener('submit', function () {
-                    if (!form.checkValidity()) return;
-                    submitButton.disabled = true;
-                    submitButton.textContent = '저장 중...';
-                });
-            }());
-        </script>
     </c:if>
 </body>
 </html>

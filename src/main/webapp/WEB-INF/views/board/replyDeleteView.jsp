@@ -37,7 +37,7 @@
             <div class="panel__body">
                 <p class="notice notice--danger">다음 댓글을 정말 삭제하시겠습니까?</p>
                 <p class="reply-item__content"><c:out value="${replyDelete.content}" /></p>
-                <form id="replyDeleteForm" method="post" action="${contextPath}/board/replyDelete">
+                <form method="post" action="${contextPath}/board/replyDelete" data-common-form>
                     <input type="hidden" name="bno" value="<c:out value='${replyDelete.bno}' />">
                     <input type="hidden" name="rno" value="<c:out value='${replyDelete.rno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
@@ -46,23 +46,13 @@
                     <input type="hidden" name="keyword" value="<c:out value='${scri.keyword}' />">
                     <div class="button-row button-row--end">
                         <a class="button" href="${readUrl}">취소</a>
-                        <button class="button button--danger" type="submit" id="deleteButton">댓글 삭제</button>
+                        <button class="button button--danger" type="submit" data-submit-button data-submit-label="삭제 중...">댓글 삭제</button>
                     </div>
                 </form>
             </div>
         </section>
     </main>
     <footer class="site-footer">Spring Board</footer>
-    <script>
-        (function () {
-            'use strict';
-            var form = document.getElementById('replyDeleteForm');
-            var button = document.getElementById('deleteButton');
-            form.addEventListener('submit', function () {
-                button.disabled = true;
-                button.textContent = '삭제 중...';
-            });
-        }());
-    </script>
+    <script src="${contextPath}/resources/js/common.js"></script>
 </body>
 </html>

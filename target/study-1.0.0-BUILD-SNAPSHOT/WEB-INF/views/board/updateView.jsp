@@ -46,7 +46,7 @@
         <section class="panel" aria-labelledby="update-title">
             <div class="panel__header"><h2 id="update-title">게시글 정보</h2></div>
             <div class="panel__body">
-                <form id="updateForm" method="post" action="${contextPath}/board/update" enctype="multipart/form-data">
+                <form method="post" action="${contextPath}/board/update" enctype="multipart/form-data" data-common-form>
                     <input type="hidden" name="bno" value="<c:out value='${update.bno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
                     <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">
@@ -86,19 +86,20 @@
                                              data-file-no="<c:out value='${attachedFile.FILE_NO}' />"
                                              data-file-name="<c:out value='${attachedFile.ORG_FILE_NAME}' />">
                                             <span><c:out value="${attachedFile.ORG_FILE_NAME}" /> (<c:out value="${attachedFile.FILE_SIZE}" /> bytes)</span>
-                                            <button class="button button--small button--danger remove-existing-file" type="button">삭제</button>
+                                            <button class="button button--small button--danger" type="button"
+                                                    data-existing-file-remove data-delete-target="#deletedFiles">삭제</button>
                                         </div>
                                     </c:forEach>
                                 </c:otherwise>
                             </c:choose>
                         </div>
                         <div id="newFileList"></div>
-                        <button class="button button--small" type="button" id="addFileButton">새 파일 추가</button>
+                        <button class="button button--small" type="button" data-file-add data-file-target="#newFileList">새 파일 추가</button>
                     </div>
 
                     <div class="button-row button-row--end">
                         <a class="button" href="${cancelUrl}">취소</a>
-                        <button class="button button--primary" type="submit" id="submitButton">변경사항 저장</button>
+                        <button class="button button--primary" type="submit" data-submit-button data-submit-label="저장 중...">변경사항 저장</button>
                     </div>
                 </form>
             </div>
@@ -106,59 +107,6 @@
     </main>
 
     <footer class="site-footer">Spring Board</footer>
-    <script>
-        (function () {
-            'use strict';
-            var form = document.getElementById('updateForm');
-            var deletedFiles = document.getElementById('deletedFiles');
-            var newFileList = document.getElementById('newFileList');
-            var addFileButton = document.getElementById('addFileButton');
-            var submitButton = document.getElementById('submitButton');
-            var fileIndex = 0;
-
-            document.querySelectorAll('.remove-existing-file').forEach(function (button) {
-                button.addEventListener('click', function () {
-                    var row = button.closest('.existing-file');
-                    var fileNoInput = document.createElement('input');
-                    var fileNameInput = document.createElement('input');
-
-                    fileNoInput.type = 'hidden';
-                    fileNoInput.name = 'fileNoDel[]';
-                    fileNoInput.value = row.dataset.fileNo;
-                    fileNameInput.type = 'hidden';
-                    fileNameInput.name = 'fileNameDel[]';
-                    fileNameInput.value = row.dataset.fileName;
-                    deletedFiles.appendChild(fileNoInput);
-                    deletedFiles.appendChild(fileNameInput);
-                    row.remove();
-                });
-            });
-
-            addFileButton.addEventListener('click', function () {
-                var row = document.createElement('div');
-                var input = document.createElement('input');
-                var removeButton = document.createElement('button');
-
-                row.className = 'file-row';
-                input.type = 'file';
-                input.name = 'file_' + fileIndex++;
-                input.setAttribute('aria-label', '새 첨부파일 선택');
-                removeButton.type = 'button';
-                removeButton.className = 'button button--small';
-                removeButton.textContent = '삭제';
-                removeButton.addEventListener('click', function () { row.remove(); });
-
-                row.appendChild(input);
-                row.appendChild(removeButton);
-                newFileList.appendChild(row);
-            });
-
-            form.addEventListener('submit', function () {
-                if (!form.checkValidity()) return;
-                submitButton.disabled = true;
-                submitButton.textContent = '저장 중...';
-            });
-        }());
-    </script>
+    <script src="${contextPath}/resources/js/common.js"></script>
 </body>
 </html>

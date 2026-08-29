@@ -33,7 +33,8 @@
                 <c:if test="${not empty memberError}">
                     <p class="notice notice--danger" role="alert"><c:out value="${memberError}" /></p>
                 </c:if>
-                <form id="memberUpdateForm" action="${contextPath}/member/memberUpdate" method="post">
+                <form action="${contextPath}/member/memberUpdate" method="post" data-common-form
+                      data-confirm="회원정보를 수정하시겠습니까? 수정 후 다시 로그인해야 합니다.">
                     <div class="field">
                         <label for="userId">아이디</label>
                         <input class="input" type="text" id="userId" value="<c:out value='${member.userId}' />" readonly>
@@ -51,28 +52,13 @@
                     </div>
                     <div class="button-row button-row--end">
                         <a class="button" href="${contextPath}/">취소</a>
-                        <button class="button button--primary" type="submit" id="submitButton">정보 수정</button>
+                        <button class="button button--primary" type="submit" data-submit-button data-submit-label="수정 중...">정보 수정</button>
                     </div>
                 </form>
             </div>
         </section>
     </main>
     <footer class="site-footer">Spring Board</footer>
-    <script>
-        (function () {
-            'use strict';
-            var form = document.getElementById('memberUpdateForm');
-            var button = document.getElementById('submitButton');
-            form.addEventListener('submit', function (event) {
-                if (!form.checkValidity()) return;
-                if (!window.confirm('회원정보를 수정하시겠습니까? 수정 후 다시 로그인해야 합니다.')) {
-                    event.preventDefault();
-                    return;
-                }
-                button.disabled = true;
-                button.textContent = '수정 중...';
-            });
-        }());
-    </script>
+    <script src="${contextPath}/resources/js/common.js"></script>
 </body>
 </html>

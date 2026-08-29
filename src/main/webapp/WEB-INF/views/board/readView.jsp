@@ -91,13 +91,14 @@
                     <input type="hidden" name="keyword" value="<c:out value='${scri.keyword}' />">
                     <button class="button" type="submit">수정</button>
                 </form>
-                <form class="delete-post-form" method="post" action="${contextPath}/board/delete">
+                <form method="post" action="${contextPath}/board/delete" data-common-form
+                      data-confirm="게시글을 삭제하시겠습니까? 삭제한 글은 복구할 수 없습니다.">
                     <input type="hidden" name="bno" value="<c:out value='${read.bno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
                     <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">
                     <input type="hidden" name="searchType" value="<c:out value='${scri.searchType}' />">
                     <input type="hidden" name="keyword" value="<c:out value='${scri.keyword}' />">
-                    <button class="button button--danger" type="submit">삭제</button>
+                    <button class="button button--danger" type="submit" data-submit-button data-submit-label="삭제 중...">삭제</button>
                 </form>
             </c:if>
         </div>
@@ -149,7 +150,7 @@
 
                     <c:choose>
                         <c:when test="${member != null}">
-                            <form class="reply-form" id="replyForm" method="post" action="${contextPath}/board/replyWrite">
+                            <form class="reply-form" method="post" action="${contextPath}/board/replyWrite" data-common-form>
                                 <input type="hidden" name="bno" value="<c:out value='${read.bno}' />">
                                 <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
                                 <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">
@@ -161,7 +162,7 @@
                                               maxlength="1000" placeholder="댓글을 입력하세요" required></textarea>
                                 </div>
                                 <div class="button-row button-row--end">
-                                    <button class="button button--primary" type="submit" id="replySubmitButton">댓글 작성</button>
+                                    <button class="button button--primary" type="submit" data-submit-button data-submit-label="등록 중...">댓글 작성</button>
                                 </div>
                             </form>
                         </c:when>
@@ -178,27 +179,6 @@
     </main>
 
     <footer class="site-footer">Spring Board</footer>
-    <script>
-        (function () {
-            'use strict';
-            document.querySelectorAll('.delete-post-form').forEach(function (form) {
-                form.addEventListener('submit', function (event) {
-                    if (!window.confirm('게시글을 삭제하시겠습니까? 삭제한 글은 복구할 수 없습니다.')) {
-                        event.preventDefault();
-                    }
-                });
-            });
-
-            var replyForm = document.getElementById('replyForm');
-            if (replyForm) {
-                replyForm.addEventListener('submit', function () {
-                    if (!replyForm.checkValidity()) return;
-                    var button = document.getElementById('replySubmitButton');
-                    button.disabled = true;
-                    button.textContent = '등록 중...';
-                });
-            }
-        }());
-    </script>
+    <script src="${contextPath}/resources/js/common.js"></script>
 </body>
 </html>

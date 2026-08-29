@@ -35,7 +35,7 @@
         <section class="panel" aria-labelledby="reply-update-title">
             <div class="panel__header"><h2 id="reply-update-title">댓글 내용</h2></div>
             <div class="panel__body">
-                <form id="replyUpdateForm" method="post" action="${contextPath}/board/replyUpdate">
+                <form method="post" action="${contextPath}/board/replyUpdate" data-common-form>
                     <input type="hidden" name="bno" value="<c:out value='${replyUpdate.bno}' />">
                     <input type="hidden" name="rno" value="<c:out value='${replyUpdate.rno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
@@ -49,24 +49,13 @@
                     </div>
                     <div class="button-row button-row--end">
                         <a class="button" href="${readUrl}">취소</a>
-                        <button class="button button--primary" type="submit" id="submitButton">저장</button>
+                        <button class="button button--primary" type="submit" data-submit-button data-submit-label="저장 중...">저장</button>
                     </div>
                 </form>
             </div>
         </section>
     </main>
     <footer class="site-footer">Spring Board</footer>
-    <script>
-        (function () {
-            'use strict';
-            var form = document.getElementById('replyUpdateForm');
-            var button = document.getElementById('submitButton');
-            form.addEventListener('submit', function () {
-                if (!form.checkValidity()) return;
-                button.disabled = true;
-                button.textContent = '저장 중...';
-            });
-        }());
-    </script>
+    <script src="${contextPath}/resources/js/common.js"></script>
 </body>
 </html>
