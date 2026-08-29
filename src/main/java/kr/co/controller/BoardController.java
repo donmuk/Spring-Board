@@ -7,6 +7,7 @@ import java.util.Map;
 
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import kr.co.service.BoardService;
 import kr.co.service.ReplyService;
 import kr.co.vo.BoardVO;
+import kr.co.vo.MemberVO;
 import kr.co.vo.PageMaker;
 import kr.co.vo.ReplyVO;
 import kr.co.vo.SearchCriteria;
@@ -137,9 +139,14 @@ public class BoardController {
 
 	// 댓글 작성
 	@RequestMapping(value = "/replyWrite", method = RequestMethod.POST)
-	public String replyWrite(ReplyVO vo, SearchCriteria scri, RedirectAttributes rttr) throws Exception {
+	public String replyWrite(ReplyVO vo, SearchCriteria scri, RedirectAttributes rttr, HttpSession session) throws Exception {
 		logger.info("reply Write");
 
+		MemberVO member = (MemberVO) session.getAttribute("member");
+		if (member == null) {
+			return "redirect:/";
+		}
+		vo.setWriter(member.getUserId());
 		replyService.writeReply(vo);
 
 		rttr.addAttribute("bno", vo.getBno());
@@ -153,10 +160,16 @@ public class BoardController {
 
 	// 댓글 수정 GET
 	@RequestMapping(value = "/replyUpdateView", method = RequestMethod.GET)
-	public String replyUpdateView(ReplyVO vo, SearchCriteria scri, Model model) throws Exception {
+	public String replyUpdateView(ReplyVO vo, SearchCriteria scri, Model model,
+			HttpSession session, RedirectAttributes rttr) throws Exception {
 		logger.info("reply Write");
 
-		model.addAttribute("replyUpdate", replyService.selectReply(vo.getRno()));
+		ReplyVO reply = replyService.selectReply(vo.getRno());
+		if (!isReplyOwner(reply, session)) {
+			addReadRedirectAttributes(rttr, vo.getBno(), scri);
+			return "redirect:/board/readView";
+		}
+		model.addAttribute("replyUpdate", reply);
 		model.addAttribute("scri", scri);
 
 		return "board/replyUpdateView";
@@ -164,9 +177,14 @@ public class BoardController {
 
 	// 댓글 수정 POST
 	@RequestMapping(value = "/replyUpdate", method = RequestMethod.POST)
-	public String replyUpdate(ReplyVO vo, SearchCriteria scri, RedirectAttributes rttr) throws Exception {
+	public String replyUpdate(ReplyVO vo, SearchCriteria scri, RedirectAttributes rttr, HttpSession session) throws Exception {
 		logger.info("reply Write");
 
+		ReplyVO reply = replyService.selectReply(vo.getRno());
+		if (!isReplyOwner(reply, session)) {
+			addReadRedirectAttributes(rttr, vo.getBno(), scri);
+			return "redirect:/board/readView";
+		}
 		replyService.updateReply(vo);
 
 		rttr.addAttribute("bno", vo.getBno());
@@ -180,10 +198,16 @@ public class BoardController {
 
 	// 댓글 삭제 GET
 	@RequestMapping(value = "/replyDeleteView", method = RequestMethod.GET)
-	public String replyDeleteView(ReplyVO vo, SearchCriteria scri, Model model) throws Exception {
+	public String replyDeleteView(ReplyVO vo, SearchCriteria scri, Model model,
+			HttpSession session, RedirectAttributes rttr) throws Exception {
 		logger.info("reply Write");
 
-		model.addAttribute("replyDelete", replyService.selectReply(vo.getRno()));
+		ReplyVO reply = replyService.selectReply(vo.getRno());
+		if (!isReplyOwner(reply, session)) {
+			addReadRedirectAttributes(rttr, vo.getBno(), scri);
+			return "redirect:/board/readView";
+		}
+		model.addAttribute("replyDelete", reply);
 		model.addAttribute("scri", scri);
 
 		return "board/replyDeleteView";
@@ -191,9 +215,14 @@ public class BoardController {
 
 	// 댓글 삭제
 	@RequestMapping(value = "/replyDelete", method = RequestMethod.POST)
-	public String replyDelete(ReplyVO vo, SearchCriteria scri, RedirectAttributes rttr) throws Exception {
+	public String replyDelete(ReplyVO vo, SearchCriteria scri, RedirectAttributes rttr, HttpSession session) throws Exception {
 		logger.info("reply Write");
 
+		ReplyVO reply = replyService.selectReply(vo.getRno());
+		if (!isReplyOwner(reply, session)) {
+			addReadRedirectAttributes(rttr, vo.getBno(), scri);
+			return "redirect:/board/readView";
+		}
 		replyService.deleteReply(vo);
 
 		rttr.addAttribute("bno", vo.getBno());
@@ -203,6 +232,19 @@ public class BoardController {
 		rttr.addAttribute("keyword", scri.getKeyword());
 
 		return "redirect:/board/readView";
+	}
+
+	private boolean isReplyOwner(ReplyVO reply, HttpSession session) {
+		MemberVO member = (MemberVO) session.getAttribute("member");
+		return reply != null && member != null && member.getUserId().equals(reply.getWriter());
+	}
+
+	private void addReadRedirectAttributes(RedirectAttributes rttr, int bno, SearchCriteria scri) {
+		rttr.addAttribute("bno", bno);
+		rttr.addAttribute("page", scri.getPage());
+		rttr.addAttribute("perPageNum", scri.getPerPageNum());
+		rttr.addAttribute("searchType", scri.getSearchType());
+		rttr.addAttribute("keyword", scri.getKeyword());
 	}
 
 	@RequestMapping(value = "/fileDown")

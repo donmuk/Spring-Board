@@ -1,20 +1,19 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<style type="text/css">
-	li {list-style: none; display:inline; padding: 6px;}
-</style>
-
-<!-- 화면 시작 -->
-<ul>
-	<li><a href="/board/list">목록</a></li>
-	<li><a href="/board/writeView">글 작성</a></li>
-	<li>
-		<c:if test="${member != null}"><a href="/member/logout">로그아웃</a></c:if>
-		<c:if test="${member == null}"><a href="/">로그인</a></c:if>
-	</li>
-	<li>
-		<c:if test="${member != null}">
-			<p>${member.userId}님 안녕하세요.</p>
-		</c:if>
-	</li>
-</ul>
+<c:set var="contextPath" value="${pageContext.request.contextPath}" />
+<nav class="site-nav" aria-label="게시판 메뉴">
+    <c:if test="${member != null}">
+        <span class="site-nav__user"><c:out value="${member.userId}" />님, 안녕하세요.</span>
+    </c:if>
+    <a href="${contextPath}/board/list">목록</a>
+    <a href="${contextPath}/board/writeView">글 작성</a>
+    <c:choose>
+        <c:when test="${member != null}">
+            <a href="${contextPath}/member/memberUpdateView">회원정보</a>
+            <a href="${contextPath}/member/logout">로그아웃</a>
+        </c:when>
+        <c:otherwise>
+            <a href="${contextPath}/">로그인</a>
+        </c:otherwise>
+    </c:choose>
+</nav>

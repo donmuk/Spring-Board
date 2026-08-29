@@ -76,7 +76,8 @@ public class MemberController {
 
 		session.getAttribute("member");
 		MemberVO login = service.login(vo);
-		boolean pwdMatch = pwdEncoder.matches(vo.getUserPass(), login.getUserPass());
+		boolean pwdMatch = login != null && vo.getUserPass() != null
+				&& pwdEncoder.matches(vo.getUserPass(), login.getUserPass());
 
 		if(login != null && pwdMatch == true) {
 			session.setAttribute("member", login);
@@ -99,23 +100,34 @@ public class MemberController {
 
 	// 회원정보 수정 get
 	@RequestMapping(value="/memberUpdateView", method = RequestMethod.GET)
-	public String registerUpdateView() throws Exception{
+	public String registerUpdateView(HttpSession session) throws Exception{
+		if (session.getAttribute("member") == null) {
+			return "redirect:/";
+		}
 		return "member/memberUpdateView";
 	}
 
 	// 회원정보 수정  post
 	@RequestMapping(value="/memberUpdate", method = RequestMethod.POST)
-	public String registerUpdate(MemberVO vo, HttpSession session) throws Exception{
+	public String registerUpdate(MemberVO vo, HttpSession session, RedirectAttributes rttr) throws Exception{
+		MemberVO member = (MemberVO) session.getAttribute("member");
+		if (member == null) {
+			return "redirect:/";
+		}
 
-/*		MemberVO login = service.login(vo);
-
-		boolean pwdMatch = pwdEncoder.matches(vo.getUserPass(), login.getUserPass());
-		if(pwdMatch) {
-			service.memberUpdate(vo);
-			session.invalidate();
-		}else {
-			return "member/memberUpdateView";
-		}*/
+		MemberVO storedMember = service.login(member);
+		if (storedMember == null || vo.getUserPass() == null
+				|| !pwdEncoder.matches(vo.getUserPass(), storedMember.getUserPass())) {
+			rttr.addFlashAttribute("memberError", "비밀번호가 일치하지 않습니다.");
+			return "redirect:/member/memberUpdateView";
+		}
+		String userName = vo.getUserName() == null ? "" : vo.getUserName().trim();
+		if (userName.isEmpty() || userName.length() > 30) {
+			rttr.addFlashAttribute("memberError", "이름은 30자 이내로 입력해 주세요.");
+			return "redirect:/member/memberUpdateView";
+		}
+		vo.setUserId(member.getUserId());
+		vo.setUserName(userName);
 		service.memberUpdate(vo);
 		session.invalidate();
 		return "redirect:/";
@@ -123,14 +135,27 @@ public class MemberController {
 
 	// 회원 탈퇴 get
 	@RequestMapping(value="/memberDeleteView", method = RequestMethod.GET)
-	public String memberDeleteView() throws Exception{
+	public String memberDeleteView(HttpSession session) throws Exception{
+		if (session.getAttribute("member") == null) {
+			return "redirect:/";
+		}
 		return "member/memberDeleteView";
 	}
 
 	// 회원 탈퇴 post
 	@RequestMapping(value="/memberDelete", method = RequestMethod.POST)
 	public String memberDelete(MemberVO vo, HttpSession session, RedirectAttributes rttr) throws Exception{
-
+		MemberVO member = (MemberVO) session.getAttribute("member");
+		if (member == null) {
+			return "redirect:/";
+		}
+		MemberVO storedMember = service.login(member);
+		if (storedMember == null || vo.getUserPass() == null
+				|| !pwdEncoder.matches(vo.getUserPass(), storedMember.getUserPass())) {
+			rttr.addFlashAttribute("memberError", "비밀번호가 일치하지 않습니다.");
+			return "redirect:/member/memberDeleteView";
+		}
+		vo.setUserId(member.getUserId());
 		service.memberDelete(vo);
 		session.invalidate();
 
@@ -140,11 +165,15 @@ public class MemberController {
 	// 패스워드 체크
 	@ResponseBody
 	@RequestMapping(value="/passChk", method = RequestMethod.POST)
-	public boolean passChk(MemberVO vo) throws Exception {
-
+	public boolean passChk(MemberVO vo, HttpSession session) throws Exception {
+		MemberVO member = (MemberVO) session.getAttribute("member");
+		if (member == null) {
+			return false;
+		}
+		vo.setUserId(member.getUserId());
 		MemberVO login = service.login(vo);
-		boolean pwdChk = pwdEncoder.matches(vo.getUserPass(), login.getUserPass());
-		return pwdChk;
+		return login != null && vo.getUserPass() != null
+				&& pwdEncoder.matches(vo.getUserPass(), login.getUserPass());
 	}
 
 	// 아이디 중복 체크
