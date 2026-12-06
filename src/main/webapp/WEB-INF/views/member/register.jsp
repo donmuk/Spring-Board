@@ -7,14 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>회원가입 | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css?v=4">
 </head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
 
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="brand" href="${contextPath}/">Spring Board</a>
+            <a class="brand" href="${contextPath}/">Home</a>
             <nav class="site-nav" aria-label="주요 메뉴">
                 <a href="${contextPath}/board/list">게시판</a>
                 <a href="${contextPath}/">로그인</a>

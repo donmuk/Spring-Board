@@ -1,0 +1,21 @@
+@charset "UTF-8";
+
+.chord-sheet-search { padding: 24px; }
+.chord-sheet-search__heading { margin-bottom: 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.chord-sheet-search__heading h2 { margin: 0; font-size: 18px; }
+.chord-sheet-search__heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+.chord-sheet-status { padding: 4px 9px; border-radius: 999px; color: var(--primary-dark); background: #edf6f4; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.chord-sheet-search__label { grid-column: 1 / -1; margin-bottom: -5px; font-size: 13px; font-weight: 800; }
+.chord-sheet-search__form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+.chord-sheet-search__form .input { min-width: 0; }
+.chord-sheet-search__form button:disabled { opacity: .55; cursor: not-allowed; }
+.chord-sheet-empty { min-height: 280px; margin-top: 20px; padding: 40px 24px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.chord-sheet-empty__icon { width: 42px; height: 42px; margin-bottom: 14px; fill: none; stroke: var(--primary); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+.chord-sheet-empty h2 { margin: 0; font-size: 18px; }
+.chord-sheet-empty p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 600px) {
+    .chord-sheet-search { padding: 20px; }
+    .chord-sheet-search__form { grid-template-columns: 1fr; }
+    .chord-sheet-search__form .button { width: 100%; }
+}

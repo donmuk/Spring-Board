@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>글 수정 | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css?v=4">
 </head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />

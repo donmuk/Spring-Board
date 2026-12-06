@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>회원정보 수정 | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css?v=4">
 </head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
@@ -46,6 +46,40 @@
                     <div class="button-row button-row--end">
                         <a class="button" href="${contextPath}/">취소</a>
                         <button class="button button--primary" type="submit" data-submit-button data-submit-label="수정 중...">정보 수정</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <section class="panel password-change-panel" id="password-change" aria-labelledby="password-change-title">
+            <div class="panel__header"><h2 id="password-change-title">비밀번호 변경</h2></div>
+            <div class="panel__body">
+                <p>계정 보호를 위해 현재 비밀번호를 확인한 뒤 새 비밀번호를 설정해 주세요.</p>
+                <c:if test="${not empty passwordError}">
+                    <p class="notice notice--danger" role="alert"><c:out value="${passwordError}" /></p>
+                </c:if>
+                <c:if test="${not empty passwordMessage}">
+                    <p class="notice notice--success" role="status"><c:out value="${passwordMessage}" /></p>
+                </c:if>
+                <form action="${contextPath}/member/passwordUpdate" method="post" data-common-form>
+                    <div class="field">
+                        <label for="currentPassword">현재 비밀번호</label>
+                        <input class="input" type="password" id="currentPassword" name="currentPassword"
+                               autocomplete="current-password" required>
+                    </div>
+                    <div class="field">
+                        <label for="newPassword">새 비밀번호</label>
+                        <input class="input" type="password" id="newPassword" name="newPassword"
+                               minlength="8" maxlength="72" autocomplete="new-password" required>
+                        <p class="field-hint">8~72자로 입력해 주세요.</p>
+                    </div>
+                    <div class="field">
+                        <label for="confirmPassword">새 비밀번호 확인</label>
+                        <input class="input" type="password" id="confirmPassword" name="confirmPassword"
+                               minlength="8" maxlength="72" autocomplete="new-password" required>
+                    </div>
+                    <div class="button-row button-row--end">
+                        <button class="button button--primary" type="submit"
+                                data-submit-button data-submit-label="변경 중...">비밀번호 변경</button>
                     </div>
                 </form>
             </div>

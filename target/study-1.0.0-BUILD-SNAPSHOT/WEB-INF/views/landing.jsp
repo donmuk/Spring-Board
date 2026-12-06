@@ -12,7 +12,7 @@
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
     <header class="topbar">
         <div class="topbar-inner">
-            <a class="brand" href="${contextPath}/">Spring Board</a>
+            <a class="brand" href="${contextPath}/">Home</a>
             <a class="board-link" href="${contextPath}/board/list">게시판 보기</a>
         </div>
     </header>

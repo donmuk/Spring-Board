@@ -30,6 +30,13 @@
 		WHERE USERID = #{userId}
 	</update>
 
+	<!-- 비밀번호 변경 -->
+	<update id="memberPasswordUpdate">
+		UPDATE MP_MEMBER SET
+		USERPASS = #{userPass}
+		WHERE USERID = #{userId}
+	</update>
+
 	<!-- 회원탈퇴 -->
 	<delete id="memberDelete">
 		DELETE FROM MP_MEMBER

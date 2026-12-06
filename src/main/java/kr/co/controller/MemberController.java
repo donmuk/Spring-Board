@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import kr.co.service.MemberService;
 import kr.co.vo.MemberVO;
+import kr.co.vo.PasswordChangeForm;
 
 @Controller
 @RequestMapping("/member/*")
@@ -131,6 +132,40 @@ public class MemberController {
 		service.memberUpdate(vo);
 		session.invalidate();
 		return "redirect:/";
+	}
+
+	// 비밀번호 변경 post
+	@RequestMapping(value="/passwordUpdate", method = RequestMethod.POST)
+	public String passwordUpdate(PasswordChangeForm form, HttpSession session, RedirectAttributes rttr) throws Exception {
+		MemberVO member = (MemberVO) session.getAttribute("member");
+		if (member == null) {
+			return "redirect:/";
+		}
+
+		MemberVO storedMember = service.login(member);
+		if (storedMember == null || form.getCurrentPassword() == null
+				|| !pwdEncoder.matches(form.getCurrentPassword(), storedMember.getUserPass())) {
+			rttr.addFlashAttribute("passwordError", "현재 비밀번호가 일치하지 않습니다.");
+			return "redirect:/member/memberUpdateView#password-change";
+		}
+
+		String newPassword = form.getNewPassword();
+		if (newPassword == null || newPassword.length() < 8 || newPassword.length() > 72) {
+			rttr.addFlashAttribute("passwordError", "새 비밀번호는 8~72자로 입력해 주세요.");
+			return "redirect:/member/memberUpdateView#password-change";
+		}
+		if (!newPassword.equals(form.getConfirmPassword())) {
+			rttr.addFlashAttribute("passwordError", "새 비밀번호가 일치하지 않습니다.");
+			return "redirect:/member/memberUpdateView#password-change";
+		}
+
+		MemberVO passwordUpdate = new MemberVO();
+		passwordUpdate.setUserId(member.getUserId());
+		passwordUpdate.setUserPass(pwdEncoder.encode(newPassword));
+		service.memberPasswordUpdate(passwordUpdate);
+		member.setUserPass(passwordUpdate.getUserPass());
+		rttr.addFlashAttribute("passwordMessage", "비밀번호가 변경되었습니다.");
+		return "redirect:/member/memberUpdateView#password-change";
 	}
 
 	// 회원 탈퇴 get

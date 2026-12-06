@@ -32,6 +32,11 @@ public class MemberDAOImpl implements MemberDAO {
 		sql.update("memberMapper.memberUpdate", vo); 
 	}
 
+	@Override
+	public void memberPasswordUpdate(MemberVO vo) throws Exception {
+		sql.update("memberMapper.memberPasswordUpdate", vo);
+	}
+
 	// 업데이트와 마찬가지로 흐름은 같습니다.
 	@Override
 	public void memberDelete(MemberVO vo) throws Exception {

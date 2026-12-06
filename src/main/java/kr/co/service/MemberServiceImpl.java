@@ -32,6 +32,11 @@ public class MemberServiceImpl implements MemberService {
 		dao.memberUpdate(vo);
 		
 	}
+
+	@Override
+	public void memberPasswordUpdate(MemberVO vo) throws Exception {
+		dao.memberPasswordUpdate(vo);
+	}
 	
 	// 업데이트에서 처리한 내용과 같습니다.
 	@Override
