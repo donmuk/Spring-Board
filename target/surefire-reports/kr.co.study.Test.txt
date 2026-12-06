@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: kr.co.study.Test
 -------------------------------------------------------------------------------
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.039 s -- in kr.co.study.Test
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.762 s -- in kr.co.study.Test
