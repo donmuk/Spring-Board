@@ -128,13 +128,13 @@
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="${contextPath}/">Home</a>
-            <a class="board-link" href="${contextPath}/board/list">게시판 보기</a>
+            <a class="board-link" href="${contextPath}/board/list">MEMO 보기</a>
         </div>
     </header>
     <main class="main">
         <section class="intro">
             <p class="intro-label">SPRING MVC BOARD</p>
-            <h1>이야기를 나누고 기록하는 게시판</h1>
+            <h1>이야기를 나누고 기록하는 MEMO</h1>
             <p class="intro-copy">게시글을 작성하고 댓글로 의견을 나눠보세요. 로그인하면 회원 정보와 게시글을 편리하게 관리할 수 있습니다.</p>
             <a class="intro-action" href="${contextPath}/board/list">게시글 둘러보기</a>
         </section>
@@ -142,7 +142,7 @@
             <c:choose>
                 <c:when test="${member == null}">
                     <h2 id="account-title">로그인</h2>
-                    <p class="panel-copy">계정으로 로그인하고 게시판 활동을 시작하세요.</p>
+                    <p class="panel-copy">계정으로 로그인하고 MEMO 활동을 시작하세요.</p>
                     <form method="post" action="${contextPath}/member/login">
                         <div class="field">
                             <label for="userId">아이디</label>
@@ -167,7 +167,7 @@
                         <span>다시 만나서 반갑습니다.</span>
                     </div>
                     <div class="signed-in-actions">
-                        <a class="button button-primary" href="${contextPath}/board/list">게시판으로 이동</a>
+                        <a class="button button-primary" href="${contextPath}/board/list">MEMO으로 이동</a>
                         <a class="button button-secondary" href="${contextPath}/member/logout">로그아웃</a>
                     </div>
                 </c:otherwise>

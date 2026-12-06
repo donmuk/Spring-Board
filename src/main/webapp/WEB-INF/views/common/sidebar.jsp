@@ -1,29 +1,25 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
-<c:if test="${member != null}">
-    <c:set var="contextPath" value="${pageContext.request.contextPath}" />
-    <c:set var="currentUri" value="${pageContext.request.requestURI}" />
-    <c:set var="boardBase" value="${contextPath}/board/" />
-    <c:set var="chordSheetsPath" value="${contextPath}/chords" />
-    <c:set var="isBoardPage" value="${fn:startsWith(currentUri, boardBase)}" />
-    <c:set var="isChordSheetsPage" value="${currentUri eq chordSheetsPath}" />
+<c:if test="${member != null}"><c:set var="contextPath" value="${pageContext.request.contextPath}" />
+<aside class="global-sidebar" aria-label="좌측 메뉴"><nav class="tree-menu" id="global-menu" aria-label="메뉴">
 
-    <aside class="global-sidebar" aria-label="좌측 메뉴">
-        <nav class="tree-menu" id="global-menu" aria-label="서비스 메뉴">
-            <div class="tree-menu__primary">
-                <a class="tree-menu__link ${isBoardPage ? 'is-active' : ''}"
-                   href="${boardBase}list" ${isBoardPage ? 'aria-current="page"' : ''}>게시판</a>
-                <button class="global-sidebar__toggle" type="button" aria-controls="global-menu"
-                        aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="m14.5 5-7 7 7 7" />
-                    </svg>
-                </button>
-            </div>
-            <a class="tree-menu__link ${isChordSheetsPage ? 'is-active' : ''}"
-               href="${chordSheetsPath}" ${isChordSheetsPage ? 'aria-current="page"' : ''}>코드악보</a>
-        </nav>
-    </aside>
-</c:if>
-<script src="${pageContext.request.contextPath}/resources/js/menu-state.js?v=2"></script>
+<c:forEach items="${navigationMenus}" var="menu1"><c:choose>
+<c:when test="${menu1.type eq 'GROUP'}">
+<details class="tree-menu__group"><summary class="tree-menu__group-title"><c:out value="${menu1.name}" /></summary><div class="tree-menu__children">
+<c:forEach items="${menu1.children}" var="menu2"><c:choose>
+<c:when test="${menu2.type eq 'GROUP'}">
+<details class="tree-menu__group"><summary class="tree-menu__group-title"><c:out value="${menu2.name}" /></summary><div class="tree-menu__children">
+<c:forEach items="${menu2.children}" var="menu3"><c:choose>
+<c:when test="${menu3.type eq 'GROUP'}">
+<details class="tree-menu__group"><summary class="tree-menu__group-title"><c:out value="${menu3.name}" /></summary><div class="tree-menu__children">
+</div></details></c:when><c:otherwise>
+<c:url var="menuUrl3" value="${menu3.url}" /><a class="tree-menu__link" href="${menuUrl3}" data-workspace-menu data-menu-title="<c:out value='${menu3.name}' />"><c:out value="${menu3.name}" /></a>
+</c:otherwise></c:choose></c:forEach>
+</div></details></c:when><c:otherwise>
+<c:url var="menuUrl2" value="${menu2.url}" /><a class="tree-menu__link" href="${menuUrl2}" data-workspace-menu data-menu-title="<c:out value='${menu2.name}' />"><c:out value="${menu2.name}" /></a>
+</c:otherwise></c:choose></c:forEach>
+</div></details></c:when><c:otherwise>
+<c:url var="menuUrl1" value="${menu1.url}" /><a class="tree-menu__link" href="${menuUrl1}" data-workspace-menu data-menu-title="<c:out value='${menu1.name}' />"><c:out value="${menu1.name}" /></a>
+</c:otherwise></c:choose></c:forEach>
+</nav></aside><button class="global-sidebar__toggle" type="button" aria-controls="global-menu" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg></button></c:if>
+<script src="${pageContext.request.contextPath}/resources/js/menu-state.js?v=4"></script>

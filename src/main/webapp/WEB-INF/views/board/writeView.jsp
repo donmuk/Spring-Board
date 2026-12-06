@@ -26,7 +26,7 @@
                 <section class="panel" aria-labelledby="write-title">
                     <div class="panel__header"><h2 id="write-title">게시글 정보</h2></div>
                     <div class="panel__body">
-                        <form method="post" action="${contextPath}/board/write" enctype="multipart/form-data" data-common-form>
+                        <form method="post" data-button-code="MEMO_CREATE" action="${contextPath}/board/write" enctype="multipart/form-data" data-common-form>
                             <div class="field">
                                 <label for="title">제목</label>
                                 <input class="input" type="text" id="title" name="title" maxlength="200"

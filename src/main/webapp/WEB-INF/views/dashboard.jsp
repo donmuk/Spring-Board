@@ -25,13 +25,13 @@
                 </section>
                 <div class="workspace-grid">
                     <section class="workspace-card">
-                        <h2>게시글 둘러보기</h2>
-                        <p>새로운 게시글을 읽고 다른 회원들과 의견을 나눠보세요.</p>
+                        <h2>메모 둘러보기</h2>
+                        <p>기록한 메모를 확인하고 필요한 내용을 찾아보세요.</p>
                         <div class="button-row"><a class="button button--primary" href="${contextPath}/board/list">목록 열기</a></div>
                     </section>
                     <section class="workspace-card">
-                        <h2>새 글 작성</h2>
-                        <p>공유하고 싶은 이야기나 정보를 새로운 게시글로 작성하세요.</p>
+                        <h2>새 메모 작성</h2>
+                        <p>기억할 내용과 아이디어를 새 메모로 남겨보세요.</p>
                         <div class="button-row"><a class="button button--primary" href="${contextPath}/board/writeView">작성하기</a></div>
                     </section>
                     <section class="workspace-card">
@@ -40,11 +40,10 @@
                         <div class="button-row"><a class="button" href="${contextPath}/member/memberUpdateView">정보 수정</a></div>
                     </section>
                     <section class="workspace-card">
-                        <h2>계정 관리</h2>
-                        <p>서비스 이용을 마치거나 계정을 삭제하는 메뉴로 이동합니다.</p>
+                        <h2>코드악보 조회</h2>
+                        <p>등록된 코드악보를 검색하고 연주할 키와 박자를 확인하세요.</p>
                         <div class="button-row">
-                            <a class="button" href="${contextPath}/member/logout">로그아웃</a>
-                            <a class="button button--danger" href="${contextPath}/member/memberDeleteView">회원 탈퇴</a>
+                            <a class="button" href="${contextPath}/chords">악보 조회</a>
                         </div>
                     </section>
                 </div>
@@ -54,7 +53,7 @@
         <footer class="app-footer">
             <div class="app-footer__inner">
                 <span>Spring Board</span>
-                <span>게시판 서비스 · 로그인 사용자 전용 화면</span>
+                <span>MEMO 서비스 · 로그인 사용자 전용 화면</span>
             </div>
         </footer>
     </div>

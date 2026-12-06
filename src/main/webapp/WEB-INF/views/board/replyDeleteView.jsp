@@ -31,7 +31,7 @@
             <div class="panel__body">
                 <p class="notice notice--danger">다음 댓글을 정말 삭제하시겠습니까?</p>
                 <p class="reply-item__content"><c:out value="${replyDelete.content}" /></p>
-                <form method="post" action="${contextPath}/board/replyDelete" data-common-form>
+                <form method="post" data-button-code="MEMO_REPLY_DELETE" action="${contextPath}/board/replyDelete" data-common-form>
                     <input type="hidden" name="bno" value="<c:out value='${replyDelete.bno}' />">
                     <input type="hidden" name="rno" value="<c:out value='${replyDelete.rno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">

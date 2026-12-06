@@ -6,10 +6,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>게시판 | Spring Board</title>
+    <title>MEMO | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css?v=4">
-</head>
+<%@ include file="../common/vendor.jsp" %></head>
 <body>
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
     <%@ include file="../common/header.jsp" %>
@@ -18,7 +18,7 @@
     <main class="page-shell page-shell--with-sidebar">
         <div class="page-heading">
             <p class="eyebrow">Spring MVC Board</p>
-            <h1>게시판</h1>
+            <h1>MEMO</h1>
             <p>새로운 이야기를 확인하고 자유롭게 의견을 나눠보세요.</p>
         </div>
 
@@ -35,7 +35,7 @@
                        value="<c:out value='${scri.keyword}' />" placeholder="검색어를 입력하세요" aria-label="검색어">
                 <button class="button" type="submit">검색</button>
             </form>
-            <a class="button button--primary" href="${contextPath}/board/writeView">글 작성</a>
+            <a class="button button--primary" data-button-code="MEMO_CREATE" href="${contextPath}/board/writeView">글 작성</a>
         </div>
 
         <section class="panel" aria-label="게시글 목록">

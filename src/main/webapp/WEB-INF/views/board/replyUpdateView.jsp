@@ -29,7 +29,7 @@
         <section class="panel" aria-labelledby="reply-update-title">
             <div class="panel__header"><h2 id="reply-update-title">댓글 내용</h2></div>
             <div class="panel__body">
-                <form method="post" action="${contextPath}/board/replyUpdate" data-common-form>
+                <form method="post" data-button-code="MEMO_REPLY_UPDATE" action="${contextPath}/board/replyUpdate" data-common-form>
                     <input type="hidden" name="bno" value="<c:out value='${replyUpdate.bno}' />">
                     <input type="hidden" name="rno" value="<c:out value='${replyUpdate.rno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">

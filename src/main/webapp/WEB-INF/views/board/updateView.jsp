@@ -33,7 +33,7 @@
         <section class="panel" aria-labelledby="update-title">
             <div class="panel__header"><h2 id="update-title">게시글 정보</h2></div>
             <div class="panel__body">
-                <form method="post" action="${contextPath}/board/update" enctype="multipart/form-data" data-common-form>
+                <form method="post" data-button-code="MEMO_UPDATE" action="${contextPath}/board/update" enctype="multipart/form-data" data-common-form>
                     <input type="hidden" name="bno" value="<c:out value='${update.bno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
                     <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">

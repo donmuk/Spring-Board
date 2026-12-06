@@ -57,7 +57,7 @@
                                     <c:param name="FILE_NO" value="${attachedFile.FILE_NO}" />
                                 </c:url>
                                 <div class="attachment-item">
-                                    <a href="${downloadUrl}"><c:out value="${attachedFile.ORG_FILE_NAME}" /></a>
+                                    <a data-button-code="MEMO_DOWNLOAD" href="${downloadUrl}"><c:out value="${attachedFile.ORG_FILE_NAME}" /></a>
                                     <span><c:out value="${attachedFile.FILE_SIZE}" /> bytes</span>
                                 </div>
                             </c:if>
@@ -70,7 +70,7 @@
         <div class="button-row">
             <a class="button" href="${listUrl}">목록으로</a>
             <c:if test="${member != null && member.userId eq read.writer}">
-                <form method="get" action="${contextPath}/board/updateView">
+                <form method="get" data-button-code="MEMO_UPDATE" action="${contextPath}/board/updateView">
                     <input type="hidden" name="bno" value="<c:out value='${read.bno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
                     <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">
@@ -78,7 +78,7 @@
                     <input type="hidden" name="keyword" value="<c:out value='${scri.keyword}' />">
                     <button class="button" type="submit">수정</button>
                 </form>
-                <form method="post" action="${contextPath}/board/delete" data-common-form
+                <form method="post" data-button-code="MEMO_DELETE" action="${contextPath}/board/delete" data-common-form
                       data-confirm="게시글을 삭제하시겠습니까? 삭제한 글은 복구할 수 없습니다.">
                     <input type="hidden" name="bno" value="<c:out value='${read.bno}' />">
                     <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
@@ -125,8 +125,8 @@
                                                 <c:param name="keyword" value="${scri.keyword}" />
                                             </c:url>
                                             <div class="reply-item__actions">
-                                                <a class="button button--small" href="${replyUpdateUrl}">수정</a>
-                                                <a class="button button--small button--danger" href="${replyDeleteUrl}">삭제</a>
+                                                <a class="button button--small" data-button-code="MEMO_REPLY_UPDATE" href="${replyUpdateUrl}">수정</a>
+                                                <a class="button button--small button--danger" data-button-code="MEMO_REPLY_DELETE" href="${replyDeleteUrl}">삭제</a>
                                             </div>
                                         </c:if>
                                     </li>
@@ -137,7 +137,7 @@
 
                     <c:choose>
                         <c:when test="${member != null}">
-                            <form class="reply-form" method="post" action="${contextPath}/board/replyWrite" data-common-form>
+                            <form class="reply-form" method="post" data-button-code="MEMO_REPLY_CREATE" action="${contextPath}/board/replyWrite" data-common-form>
                                 <input type="hidden" name="bno" value="<c:out value='${read.bno}' />">
                                 <input type="hidden" name="page" value="<c:out value='${scri.page}' />">
                                 <input type="hidden" name="perPageNum" value="<c:out value='${scri.perPageNum}' />">

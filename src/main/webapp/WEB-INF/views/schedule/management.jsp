@@ -1,0 +1,14 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>일정관리 | Toy Project</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css"><link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css?v=4"><%@ include file="../common/vendor.jsp" %>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/schedule.css?v=1"><script src="${pageContext.request.contextPath}/resources/vendor/fullcalendar-6.1.15.global.min.js" defer></script><script src="${pageContext.request.contextPath}/resources/vendor/fullcalendar-ko-6.1.15.global.min.js" defer></script><script src="${pageContext.request.contextPath}/resources/js/schedule.js?v=1" defer></script></head><body>
+<%@ include file="../common/header.jsp" %><%@ include file="../common/sidebar.jsp" %>
+<main class="page-shell page-shell--with-sidebar" id="schedule-app" data-kind="${scheduleKind}" data-base="${pageContext.request.contextPath}/schedule/api/" data-csrf="<c:out value='${scheduleCsrf}' />">
+<div class="page-heading"><h1 id="schedule-title">일정관리</h1><p id="schedule-description"></p></div>
+<div class="schedule-toolbar"><input class="input" id="schedule-search" type="search" placeholder="제목·내용·장소 검색" aria-label="일정 검색"><select id="task-filter" class="select" aria-label="할 일 상태" hidden><option value="">전체 상태</option><option value="TODO">예정</option><option value="DOING">진행</option><option value="DONE">완료</option><option value="CANCELLED">취소</option><option value="OVERDUE">기한 경과</option></select><button class="button" id="schedule-reload" type="button">다시 조회</button><button class="button button--primary" id="schedule-new" type="button">새 일정</button></div>
+<p id="schedule-status" class="ledger-status" role="status" aria-live="polite"></p>
+<section class="panel panel__body" id="calendar-panel"><div id="schedule-calendar"></div></section>
+<section class="panel panel__body" id="schedule-list-panel" hidden><div id="schedule-count" class="field-hint"></div><div id="schedule-grid"></div><p class="field-hint">행을 선택하면 상세 내용을 수정할 수 있습니다.</p></section>
+<dialog class="schedule-dialog" id="schedule-editor" aria-labelledby="schedule-editor-title"><div class="schedule-dialog-header"><h2 id="schedule-editor-title">일정 등록</h2><button class="button button--small" type="button" id="schedule-close">닫기</button></div><div class="schedule-dialog-body"><p class="field-hint" id="schedule-edit-hint"></p><p id="schedule-form-status" role="status" class="notice--danger"></p><form id="schedule-form" class="schedule-form"></form></div></dialog>
+</main></body></html>

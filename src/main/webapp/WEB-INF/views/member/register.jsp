@@ -8,25 +8,26 @@
     <title>회원가입 | Spring Board</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/app.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/layout.css?v=4">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/feature-ui.css?v=1">
 </head>
-<body>
+<body class="register-page">
     <c:set var="contextPath" value="${pageContext.request.contextPath}" />
 
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="brand" href="${contextPath}/">Home</a>
+            <a class="brand" href="${contextPath}/">Toy Project</a>
             <nav class="site-nav" aria-label="주요 메뉴">
-                <a href="${contextPath}/board/list">게시판</a>
+
                 <a href="${contextPath}/">로그인</a>
             </nav>
         </div>
     </header>
 
-    <main class="page-shell page-shell--narrow">
+    <main class="page-shell register-shell">
         <div class="page-heading">
-            <p class="eyebrow">Create account</p>
+
             <h1>회원가입</h1>
-            <p>Spring Board에서 사용할 계정 정보를 입력해 주세요.</p>
+            <p>Toy Project에서 사용할 계정 정보를 입력해 주세요.</p>
         </div>
 
         <section class="panel" aria-labelledby="register-title">
@@ -52,7 +53,7 @@
                         <p class="validation-message" id="idMessage" aria-live="polite">영문, 숫자, 밑줄을 사용해 4~20자로 입력해 주세요.</p>
                     </div>
 
-                    <div class="field">
+                    <div class="register-passwords"><div class="field">
                         <label for="userPass">비밀번호</label>
                         <input class="input" type="password" id="userPass" name="userPass"
                                minlength="8" maxlength="72" autocomplete="new-password"
@@ -66,7 +67,7 @@
                                minlength="8" maxlength="72" autocomplete="new-password" required>
                     </div>
 
-                    <div class="field">
+                    </div><div class="field">
                         <label for="userName">이름</label>
                         <input class="input" type="text" id="userName" name="userName"
                                value="<c:out value='${memberVO.userName}' />"
@@ -82,7 +83,7 @@
         </section>
     </main>
 
-    <footer class="site-footer">Spring Board</footer>
+    <footer class="site-footer">Toy Project</footer>
     <script src="${contextPath}/resources/js/register.js"></script>
 
 </body>

@@ -15,6 +15,8 @@
             setOpen(menu.hidden);
         });
 
+        menu.addEventListener('click', function (event) { if (event.target.closest('a')) setOpen(false); });
+
         document.addEventListener('click', function (event) {
             if (!menu.hidden && !menu.contains(event.target) && !trigger.contains(event.target)) {
                 setOpen(false);

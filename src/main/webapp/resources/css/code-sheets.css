@@ -19,3 +19,77 @@
     .chord-sheet-search__form { grid-template-columns: 1fr; }
     .chord-sheet-search__form .button { width: 100%; }
 }
+
+[hidden] { display: none !important; }
+.chord-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.chord-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; padding: 14px 18px; border: 1px solid #d5e7e3; border-radius: 7px; color: #42645e; background: #edf6f4; font-size: 13px; }
+.chord-badge { display: inline-block; padding: 3px 9px; border-radius: 4px; background: #e7f0ed; color: var(--primary-dark); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.chord-search-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.chord-text-button { border: 0; background: transparent; color: var(--primary); font-size: 13px; font-weight: 700; }
+.chord-results-heading { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 15px; }
+.chord-results-heading h2 { margin: 0; font-size: 19px; }
+.chord-results-heading span { font-size: 13px; color: var(--muted); }
+.chord-back { display: inline-block; margin-bottom: 23px; color: var(--muted); font-size: 13px; }
+.chord-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 18px 24px; border-bottom: 1px solid var(--line); background: #f8faf9; }
+.chord-key-control { display: flex; align-items: center; gap: 10px; }
+.chord-key-control > span { color: var(--muted); font-size: 12px; }
+.chord-key-control strong { min-width: 38px; text-align: center; color: var(--primary); font-size: 20px; }
+.chord-key-control .button { border-color: var(--line); }
+.chord-toolbar label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.chord-toolbar .select { width: auto; height: 36px; padding: 0 8px; font-size: 12px; }
+.chord-paper { padding: 30px 36px 44px; }
+.chord-paper-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 25px; font-size: 12px; color: var(--muted); }
+.chord-content { font-size: 16px; overflow-wrap: anywhere; }
+.chord-section { margin: 22px 0 12px; padding-left: 10px; border-left: 3px solid var(--primary); font-size: 13px; color: var(--muted); }
+
+
+.chord-symbol { display: block; padding-right: 12px; color: var(--primary); font-family: Consolas, monospace; font-weight: 700; line-height: 1.5; }
+.chord-admin-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; align-items: start; }
+.chord-admin-layout h2 { margin-top: 0; font-size: 19px; }
+.chord-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chord-editor { font-family: Consolas, 'Malgun Gothic', monospace; font-size: 13px; }
+.chord-preview-heading { padding: 24px 24px 0; }
+.chord-preview-heading h2 { margin-bottom: 4px; }
+.chord-preview-heading p { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+.chord-admin-layout .chord-paper { padding: 24px; }
+@media(max-width: 1100px) { .chord-admin-layout { grid-template-columns: 1fr; } }
+@media(max-width: 700px) { .chord-heading { align-items: flex-start; flex-direction: column; } .chord-paper { padding: 24px 20px; } .chord-toolbar { padding: 16px; gap: 12px; } }
+.chord-table-panel { overflow: hidden; }
+.chord-table-scroll { overflow-x: auto; }
+.chord-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.chord-table th { padding: 13px 18px; background: #f4f7f6; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.chord-table td { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.chord-table tr:last-child td { border-bottom: 0; }
+.chord-table-row { cursor: pointer; }
+.chord-table-row:hover { background: #f0f7f5; }
+.chord-table-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; background: #f0f7f5; }
+.chord-table-title { font-weight: 700; min-width: 150px; }
+.chord-table-number { width: 70px; color: var(--muted); }
+.chord-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chord-popup { width: min(1100px,calc(100% - 32px)); height: min(900px,calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: var(--bg); box-shadow: 0 20px 80px #102b3540; }
+.chord-popup[open] { display: flex; flex-direction: column; }
+.chord-popup::backdrop { background: #11262f80; }
+.chord-popup-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.chord-popup-header h2 { font-size: 16px; margin: 0; }
+.chord-popup-frame { flex: 1; min-height: 0; width: 100%; border: 0; }
+.chord-view-page { width: auto; padding: 26px; }
+.chord-display-options { display: flex; flex-wrap: wrap; gap: 14px; }
+.chord-toolbar .chord-check { color: var(--text); cursor: pointer; gap: 6px; }
+.chord-check input { accent-color: var(--primary); width: 16px; height: 16px; }
+.chord-paper-meta { flex-wrap: wrap; }
+.chord-paper-meta #shift-label { margin-left: auto; }
+.chord-line { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px 0; margin: 14px 0; }
+.chord-measure { flex: 1 1 280px; min-width: 0; border-left: 1px solid #c8d6d1; border-right: 1px solid #c8d6d1; padding: 8px 12px 4px; }
+.is-measure-break .chord-measure { flex-basis: 100%; }
+.chord-beat-grid { display: grid; grid-template-columns: repeat(var(--beat-count),minmax(0,1fr)); margin-bottom: 8px; color: #758c83; font: 11px Consolas,monospace; }
+.chord-beat-grid span { border-left: 1px dotted #d9e3df; padding-left: 3px; }
+.chord-beat-grid span:first-child { color: var(--primary); font-weight: 700; }
+.is-beat-hidden .chord-beat-grid { display: none; }
+.chord-measure-body { display: flex; align-items: flex-start; min-height: 44px; }
+.chord-syllable { display: flex; flex-direction: column; min-width: 0; padding-right: 8px; }
+.chord-lyric, .chord-measure-prefix { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chord-measure-prefix { margin-bottom: 6px; }
+.chord-symbol { white-space: nowrap; padding-right: 4px; }
+.chord-spacer { height: 12px; }
+.chord-rest-label { color: var(--muted); font-size: 12px; }
+@media(max-width: 700px) { .chord-table th,.chord-table td { padding: 12px; } .chord-view-page { padding: 18px 14px; } .chord-popup { width: calc(100% - 12px); height: calc(100dvh - 12px); } }

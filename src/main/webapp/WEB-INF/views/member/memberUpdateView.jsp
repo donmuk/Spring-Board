@@ -84,6 +84,7 @@
                 </form>
             </div>
         </section>
+        <section class="panel password-change-panel" id="account-delete"><div class="panel__header"><h2>회원 탈퇴</h2></div><div class="panel__body"><p>탈퇴 전 계정과 등록 정보를 확인해 주세요.</p><a class="button button--danger" href="${contextPath}/member/memberDeleteView">회원 탈퇴 화면 열기</a></div></section>
     </main>
     <footer class="site-footer">Spring Board</footer>
     <script src="${contextPath}/resources/js/common.js"></script>
