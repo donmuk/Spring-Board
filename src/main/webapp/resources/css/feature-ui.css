@@ -39,4 +39,4 @@
 .app-grid-cell.align-center { justify-content:center;text-align:center; }
 .app-grid-cell.align-left { justify-content:flex-start;text-align:left; }
 .app-grid-cell input,.app-grid-cell select { text-align:inherit; }
-.tui-grid-cell-row-header { text-align:right; }
+.tui-grid-cell-row-header { text-align:center; }

@@ -14,16 +14,11 @@
 		<org.slf4j-version>1.6.6</org.slf4j-version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
-
-		<!--오라클    -->
-	<repositories>
-		<repository>
-			<id>oracle</id>
-			<url>http://maven.jahia.org/maven2</url>
-		</repository>
-	</repositories>
 	
 	<dependencies>
+        <!-- Connection pool is provided by the installed Tomcat 9 runtime. -->
+        <dependency><groupId>org.apache.tomcat</groupId><artifactId>tomcat-jdbc</artifactId><version>9.0.24</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.15</version></dependency>
 
 		<dependency>
 	        <groupId>org.codehaus.jackson</groupId>
@@ -159,13 +154,6 @@
             <version>${org.springframework-version}</version>
             <scope>test</scope>
         </dependency>
-     
-        <!-- log4jdbc-log4j2-jdbc4 -->
-        <dependency>
-            <groupId>org.bgee.log4jdbc-log4j2</groupId>
-            <artifactId>log4jdbc-log4j2-jdbc4</artifactId>
-            <version>1.16</version>
-        </dependency>
   
   		<!-- org.mybatis/mybatis -->
         <dependency>
@@ -234,6 +222,9 @@
 	</dependencies>
     <build>
         <plugins>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.5.1</version>
+                <configuration><warSourceExcludes>WEB-INF/lib/ojdbc*.jar</warSourceExcludes><packagingExcludes>WEB-INF/lib/ojdbc*.jar,WEB-INF/lib/log4jdbc*.jar</packagingExcludes></configuration>
+            </plugin>
             <plugin>
                 <artifactId>maven-eclipse-plugin</artifactId>
                 <version>2.9</version>

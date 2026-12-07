@@ -1,0 +1,35 @@
+# Maven output and generated archives
+/target/
+/build/
+*.class
+*.war
+/Spring-Board.jar
+
+# Local credentials, actual data backups, logs and temporary files
+/.local/
+.env
+.env.*
+!.env.example
+*.log
+*.dump
+*.backup
+*.tmp
+
+# Completed Oracle migration files: kept locally, no longer used by PostgreSQL
+/src/main/DB Script/*.sql
+/src/main/DB Script/*.txt
+/src/main/webapp/WEB-INF/lib/ojdbc*.jar
+/src/main/resources/log4jdbc.log4j2.properties
+/src/main/webapp/resources/css/common.css
+/src/main/webapp/resources/js/jquery-3.3.1.js
+/src/main/webapp/WEB-INF/views/board/nav.jsp
+/src/test/java/kr/co/study/Test.java
+/tools/db/BoardSchemaTool.java
+/tools/db/CommonManagementCheck.java
+/tools/db/CommonManagementMigration.java
+/tools/db/FeatureIntegrationCheck.java
+/tools/db/HouseholdCheck.java
+/tools/db/HouseholdMigration.java
+/tools/db/ProjectFeatureMigration.java
+/tools/db/ScheduleCheck.java
+/tools/db/ScheduleMigration.java

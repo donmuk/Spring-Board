@@ -7,7 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @Service
 public class AuthorizationService {
  private final JdbcTemplate jdbc;
- @Inject public AuthorizationService(DataSource ds){jdbc=new JdbcTemplate(ds);}
+ @Inject public AuthorizationService(DataSource ds){jdbc=new kr.co.util.BoardJdbcTemplate(ds);}
  public boolean isSystemAdmin(String user){return user!=null&&jdbc.queryForObject("SELECT COUNT(*) FROM MP_SYSTEM_ADMIN WHERE USERID=?",Integer.class,user)>0;}
  public Set<Long> allowedMenuIds(String user){
   Set<Long> allowed=new HashSet<Long>();if(user==null||jdbc.queryForObject("SELECT COUNT(*) FROM MP_MEMBER WHERE USERID=?",Integer.class,user)==0)return allowed;

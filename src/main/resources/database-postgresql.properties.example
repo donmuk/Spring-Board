@@ -1,0 +1,5 @@
+# Copy outside Git to %USERPROFILE%/.spring-board/database.properties (Linux: ~/.spring-board/).
+# Environment variables and JVM -D properties can override these keys.
+SPRING_BOARD_DB_URL=jdbc:postgresql://127.0.0.1:5432/board
+SPRING_BOARD_DB_USER=board
+SPRING_BOARD_DB_PASSWORD=CHANGE_ME

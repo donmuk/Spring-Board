@@ -5,62 +5,49 @@
 <mapper namespace="replyMapper">
 
 <!-- 댓글 조회 -->
-	<select id="readReply" resultType="kr.co.vo.ReplyVO">
-    	SELECT
-    		  RNO, CONTENT, WRITER, REGDATE
-    	 FROM MP_REPLY
-    	WHERE BNO = #{bno}
-	</select>
+    <select id="readReply" resultType="kr.co.vo.ReplyVO">
+        SELECT
+              RNO, CONTENT, WRITER, REGDATE
+         FROM MP_REPLY
+        WHERE BNO = #{bno}
+    </select>
 
 <!-- 댓글 작성 -->
-	<insert id="writeReply">
-	INSERT INTO MP_REPLY(
-							  BNO
-							, RNO
-							, CONTENT
-							, WRITER
-						  				)
-				  VALUES(	 #{bno}
-				  		   , MP_REPLY_SEQ.NEXTVAL
-				  		   , #{content}
-				  		   , #{writer}	)
-	</insert>
-	
+    <insert id="writeReply">
+    INSERT INTO MP_REPLY(
+                              BNO
+                            , RNO
+                            , CONTENT
+                            , WRITER
+                                          )
+                  VALUES(     #{bno}
+                             , nextval('mp_reply_seq')
+                             , #{content}
+                             , #{writer}    )
+    </insert>
+
 <!-- 댓글 수정 -->
-	<update id="updateReply" parameterType="kr.co.vo.ReplyVO">
-		UPDATE MP_REPLY SET CONTENT = #{content}
-		WHERE RNO = #{rno}
-	</update>
+    <update id="updateReply" parameterType="kr.co.vo.ReplyVO">
+        UPDATE MP_REPLY SET CONTENT = #{content}
+        WHERE RNO = #{rno}
+    </update>
 
 <!-- 댓글 삭제 -->
-	<delete id="deleteReply" parameterType="kr.co.vo.ReplyVO">
-		DELETE FROM MP_REPLY
-		WHERE RNO = #{rno}
-	</delete>
-	
+    <delete id="deleteReply" parameterType="kr.co.vo.ReplyVO">
+        DELETE FROM MP_REPLY
+        WHERE RNO = #{rno}
+    </delete>
+
 <!-- 선택된 댓글 조회 -->
-	<select id="selectReply" resultType="kr.co.vo.ReplyVO">
-		SELECT
-				BNO
-			  , RNO
-			  , CONTENT
-			  , WRITER
-			  , REGDATE
-		  FROM MP_REPLY
-		 WHERE RNO = #{rno}
-	</select>
-	
+    <select id="selectReply" resultType="kr.co.vo.ReplyVO">
+        SELECT
+                BNO
+              , RNO
+              , CONTENT
+              , WRITER
+              , REGDATE
+          FROM MP_REPLY
+         WHERE RNO = #{rno}
+    </select>
+
 </mapper>
-
-
-
-
-
-
-
-
-
-
-
-
-

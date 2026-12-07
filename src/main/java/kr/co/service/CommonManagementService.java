@@ -9,7 +9,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 public class CommonManagementService {
  private final JdbcTemplate jdbc;private final TransactionTemplate tx;private final AuthorizationService auth;
- @Inject public CommonManagementService(DataSource ds,AuthorizationService auth){jdbc=new JdbcTemplate(ds);tx=new TransactionTemplate(new DataSourceTransactionManager(ds));this.auth=auth;}
+ @Inject public CommonManagementService(DataSource ds,AuthorizationService auth){jdbc=new kr.co.util.BoardJdbcTemplate(ds);tx=new TransactionTemplate(new DataSourceTransactionManager(ds));this.auth=auth;}
  public void requireAdmin(String user){if(!auth.isSystemAdmin(user))throw new SecurityException("시스템 관리자 권한이 필요합니다.");}
  static String text(Map<String,Object> v,String key,int max,boolean required){String s=v.get(key)==null?"":String.valueOf(v.get(key)).trim();if((required&&s.isEmpty())||s.length()>max)throw new IllegalArgumentException(key+" 입력값을 확인해 주세요. 최대 "+max+"자입니다.");return s;}
  static long number(Object v){if(v==null||"".equals(v))return 0;try{return Long.parseLong(String.valueOf(v));}catch(Exception e){throw new IllegalArgumentException("번호·버전 입력값을 확인해 주세요.");}}
@@ -29,11 +29,11 @@ public class CommonManagementService {
    int childCount=jdbc.queryForObject("SELECT COUNT(*) FROM MP_MENU WHERE PARENT_ID=?",Integer.class,id);
    if(childCount>0&&(!"GROUP".equals(type)||depth!=((Number)o.get("MENU_DEPTH")).intValue()))throw new IllegalArgumentException("하위 메뉴가 있는 그룹의 유형·단계를 바꾸려면 하위 메뉴를 먼저 이동해 주세요.");
    if(code.startsWith("COMMON_")&&(!enabled.equals("Y")||!role.equals("SYSTEM_ADMIN")||!type.equals(o.get("MENU_TYPE"))||parentId!=(o.get("PARENT_ID")==null?0:((Number)o.get("PARENT_ID")).longValue())||!url.equals(o.get("MENU_URL")==null?"":o.get("MENU_URL"))))throw new IllegalArgumentException("공통관리 기본 메뉴의 접근·위치·URL은 변경할 수 없습니다.");
-  }else{if(code.startsWith("COMMON_"))throw new IllegalArgumentException("COMMON_은 시스템 기본 메뉴용 예약 코드입니다.");id=jdbc.queryForObject("SELECT MP_MENU_SEQ.NEXTVAL FROM DUAL",Long.class);}
+  }else{if(code.startsWith("COMMON_"))throw new IllegalArgumentException("COMMON_은 시스템 기본 메뉴용 예약 코드입니다.");id=jdbc.queryForObject("SELECT nextval('mp_menu_seq')",Long.class);}
   if(type.equals("GROUP"))url="";else{if(url.isEmpty())url="/workspace/menu/"+id;if(!NavigationMenuService.safeUrl(url))throw new IllegalArgumentException("URL은 내부 경로만 입력할 수 있습니다.");if(jdbc.queryForObject("SELECT COUNT(*) FROM MP_MENU WHERE MENU_URL=? AND MENU_ID<>?",Integer.class,url,id)>0)throw new IllegalArgumentException("같은 화면 URL을 가진 메뉴가 이미 있습니다.");}
   List<Map<String,Object>> exists=jdbc.queryForList("SELECT MENU_ID FROM MP_MENU WHERE MENU_ID=?",id);Object parent=parentId==0?null:parentId,pdepth=parentId==0?null:depth-1;
   if(exists.isEmpty())jdbc.update("INSERT INTO MP_MENU(MENU_ID,PARENT_ID,PARENT_DEPTH,MENU_DEPTH,MENU_CODE,MENU_NAME,MENU_TYPE,MENU_URL,SORT_ORDER,ENABLED_YN,ACCESS_ROLE,DESCRIPTION) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",id,parent,pdepth,depth,code,name,type,url.isEmpty()?null:url,sort(v.get("sortOrder")),enabled,role,text(v,"description",1000,false));
-  else if(jdbc.update("UPDATE MP_MENU SET PARENT_ID=?,PARENT_DEPTH=?,MENU_DEPTH=?,MENU_NAME=?,MENU_TYPE=?,MENU_URL=?,SORT_ORDER=?,ENABLED_YN=?,ACCESS_ROLE=?,DESCRIPTION=?,UPDATED_AT=SYSDATE,VERSION_NO=VERSION_NO+1 WHERE MENU_ID=? AND VERSION_NO=?",parent,pdepth,depth,name,type,url.isEmpty()?null:url,sort(v.get("sortOrder")),enabled,role,text(v,"description",1000,false),id,version)!=1)throw new ConcurrentModificationException("다른 화면에서 메뉴가 수정되었습니다. 다시 조회해 주세요.");
+  else if(jdbc.update("UPDATE MP_MENU SET PARENT_ID=?,PARENT_DEPTH=?,MENU_DEPTH=?,MENU_NAME=?,MENU_TYPE=?,MENU_URL=?,SORT_ORDER=?,ENABLED_YN=?,ACCESS_ROLE=?,DESCRIPTION=?,UPDATED_AT=CURRENT_TIMESTAMP,VERSION_NO=VERSION_NO+1 WHERE MENU_ID=? AND VERSION_NO=?",parent,pdepth,depth,name,type,url.isEmpty()?null:url,sort(v.get("sortOrder")),enabled,role,text(v,"description",1000,false),id,version)!=1)throw new ConcurrentModificationException("다른 화면에서 메뉴가 수정되었습니다. 다시 조회해 주세요.");
   return jdbc.queryForMap("SELECT * FROM MP_MENU WHERE MENU_ID=?",id);
  });}
  public Map<String,Object> permissions(String target){
@@ -56,10 +56,10 @@ public class CommonManagementService {
     else if(jdbc.queryForObject("SELECT COUNT(*) FROM MP_BUTTON WHERE BUTTON_CODE=?",Integer.class,key)!=1)throw new IllegalArgumentException("존재하지 않는 버튼입니다.");
     String table=menu?"MP_USER_MENU_AUTH":"MP_USER_BUTTON_AUTH",column=menu?"MENU_ID":"BUTTON_CODE";
     if(allow.equals("DEFAULT"))jdbc.update("DELETE FROM "+table+" WHERE USERID=? AND "+column+"=?",target,key);
-    else{int changed=jdbc.update("UPDATE "+table+" SET ALLOW_YN=?,UPDATED_BY=?,UPDATED_AT=SYSDATE WHERE USERID=? AND "+column+"=?",allow,actor,target,key);if(changed==0)jdbc.update("INSERT INTO "+table+"(USERID,"+column+",ALLOW_YN,UPDATED_BY) VALUES(?,?,?,?)",target,key,allow,actor);}
+    else{int changed=jdbc.update("UPDATE "+table+" SET ALLOW_YN=?,UPDATED_BY=?,UPDATED_AT=CURRENT_TIMESTAMP WHERE USERID=? AND "+column+"=?",allow,actor,target,key);if(changed==0)jdbc.update("INSERT INTO "+table+"(USERID,"+column+",ALLOW_YN,UPDATED_BY) VALUES(?,?,?,?)",target,key,allow,actor);}
    }
   }
-  if(versions.isEmpty())jdbc.update("INSERT INTO MP_USER_AUTH_STATE(USERID,VERSION_NO,UPDATED_BY) VALUES(?,1,?)",target,actor);else jdbc.update("UPDATE MP_USER_AUTH_STATE SET VERSION_NO=VERSION_NO+1,UPDATED_BY=?,UPDATED_AT=SYSDATE WHERE USERID=?",actor,target);
+  if(versions.isEmpty())jdbc.update("INSERT INTO MP_USER_AUTH_STATE(USERID,VERSION_NO,UPDATED_BY) VALUES(?,1,?)",target,actor);else jdbc.update("UPDATE MP_USER_AUTH_STATE SET VERSION_NO=VERSION_NO+1,UPDATED_BY=?,UPDATED_AT=CURRENT_TIMESTAMP WHERE USERID=?",actor,target);
   return permissions(target);
  });}
  public List<Map<String,Object>> groups(){return jdbc.queryForList("SELECT * FROM MP_CODE_MASTER ORDER BY GROUP_CODE");}
@@ -76,7 +76,7 @@ public class CommonManagementService {
   for(int i=0;i<10;i++){Object value=((List<?>)attrs).get(i);String valueText=value==null?"":String.valueOf(value).trim();if(valueText.length()>(detail?200:60))throw new IllegalArgumentException("관리항목 "+(i+1)+"의 길이를 확인해 주세요.");fields.put(String.format(detail?"ATTR%02d":"ATTR_NAME%02d",i+1),valueText.isEmpty()?null:valueText);}
   fields.put("UPDATED_BY",actor);
   if(newItem){LinkedHashMap<String,Object>all=new LinkedHashMap<String,Object>();all.put("GROUP_CODE",group);if(detail)all.put("DETAIL_CODE",code);all.putAll(fields);all.put("CREATED_BY",actor);String columns=String.join(",",all.keySet()),placeholders=String.join(",",Collections.nCopies(all.size(),"?"));jdbc.update("INSERT INTO "+table+"("+columns+") VALUES("+placeholders+")",all.values().toArray());}
-  else{List<String>assign=new ArrayList<String>();for(String field:fields.keySet())assign.add(field+"=?");List<Object>params=new ArrayList<Object>(fields.values());Collections.addAll(params,keys);params.add(number(v.get("versionNo")));if(jdbc.update("UPDATE "+table+" SET "+String.join(",",assign)+",UPDATED_AT=SYSDATE,VERSION_NO=VERSION_NO+1 WHERE "+where+" AND VERSION_NO=?",params.toArray())!=1)throw new ConcurrentModificationException("다른 화면에서 코드가 수정되었습니다. 다시 조회해 주세요.");}
+  else{List<String>assign=new ArrayList<String>();for(String field:fields.keySet())assign.add(field+"=?");List<Object>params=new ArrayList<Object>(fields.values());Collections.addAll(params,keys);params.add(number(v.get("versionNo")));if(jdbc.update("UPDATE "+table+" SET "+String.join(",",assign)+",UPDATED_AT=CURRENT_TIMESTAMP,VERSION_NO=VERSION_NO+1 WHERE "+where+" AND VERSION_NO=?",params.toArray())!=1)throw new ConcurrentModificationException("다른 화면에서 코드가 수정되었습니다. 다시 조회해 주세요.");}
   return jdbc.queryForMap("SELECT * FROM "+table+" WHERE "+where,keys);
  });}
 }

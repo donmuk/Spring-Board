@@ -9,7 +9,7 @@ import kr.co.vo.NavigationMenu;
 @Service
 public class NavigationMenuService {
  private final JdbcTemplate jdbc;private final AuthorizationService auth;
- @Inject public NavigationMenuService(DataSource ds,AuthorizationService auth){this.jdbc=new JdbcTemplate(ds);this.auth=auth;}
+ @Inject public NavigationMenuService(DataSource ds,AuthorizationService auth){this.jdbc=new kr.co.util.BoardJdbcTemplate(ds);this.auth=auth;}
  public NavigationMenuService(DataSource ds,ChordSheetService chords){this(ds,new AuthorizationService(ds));}
  public List<NavigationMenu> tree(String user){
   if(user==null)return Collections.emptyList();Set<Long> allowed=auth.allowedMenuIds(user);
