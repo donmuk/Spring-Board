@@ -33,3 +33,6 @@
 /tools/db/ProjectFeatureMigration.java
 /tools/db/ScheduleCheck.java
 /tools/db/ScheduleMigration.java
+
+# Independent Spring Boot repository
+/Spring-Boot-Board/

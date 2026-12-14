@@ -4,4 +4,4 @@
 <script src="${pageContext.request.contextPath}/resources/vendor/chart-4.4.8.umd.js" defer></script>
 <script src="${pageContext.request.contextPath}/resources/vendor/dayjs-1.11.13.min.js" defer></script>
 <script src="${pageContext.request.contextPath}/resources/js/grid-alignment.js?v=1" defer></script>
-<script src="${pageContext.request.contextPath}/resources/js/app-ui.js?v=3" defer></script>
+<script src="${pageContext.request.contextPath}/resources/js/app-ui.js?v=4" defer></script>

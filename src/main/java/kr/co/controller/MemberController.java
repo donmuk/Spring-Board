@@ -25,6 +25,7 @@ public class MemberController {
 	// 멤버 서비스 주입
 	@Inject
 	MemberService service;
+	@Inject private kr.co.service.AuthorizationService authorization;
 
 	// 비밀번호 인코더 주입
 	@Inject
@@ -80,7 +81,7 @@ public class MemberController {
 		boolean pwdMatch = login != null && vo.getUserPass() != null
 				&& pwdEncoder.matches(vo.getUserPass(), login.getUserPass());
 
-		if(login != null && pwdMatch == true) {
+		if(login != null && pwdMatch == true && authorization.isAccountActive(login.getUserId())) {
 			session.setAttribute("member", login);
 		} else {
 			session.setAttribute("member", null);

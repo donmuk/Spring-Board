@@ -28,7 +28,7 @@
 <c:if test="${member != null}">
     <span id="workspace-config" hidden data-context="${pageContext.request.contextPath}" data-user="<c:out value='${member.userId}' />"></span>
     <link rel="stylesheet" href="${contextPath}/resources/css/workspace-tabs.css?v=4">
-    <script src="${contextPath}/resources/js/workspace-tab-policy.js?v=6"></script>
+    <script src="${contextPath}/resources/js/workspace-tab-policy.js?v=7"></script>
     <script src="${contextPath}/resources/js/workspace-tabs.js?v=4" defer></script>
 </c:if>
 

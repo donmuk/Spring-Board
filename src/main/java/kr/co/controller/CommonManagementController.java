@@ -18,6 +18,7 @@ public class CommonManagementController {
  @RequestMapping(value="/permissions",method=RequestMethod.GET)public String permissionsPage(HttpSession s,Model m){return page("permissions",s,m);}
  @RequestMapping(value="/codes",method=RequestMethod.GET)public String codesPage(HttpSession s,Model m){return page("codes",s,m);}
  private String saveUser(HttpSession s,String token){String actor=user(s);if(token==null||!token.equals(s.getAttribute("commonCsrf")))throw new SecurityException("저장 확인 정보가 만료되었습니다. 화면을 새로고침해 주세요.");return actor;}
+ @RequestMapping(value="/api/chains",method=RequestMethod.GET)@ResponseBody public Object chains(HttpSession s){user(s);return service.chains();}
  @RequestMapping(value="/api/menus",method=RequestMethod.GET)@ResponseBody public Object menus(HttpSession s){user(s);return service.menus();}
  @RequestMapping(value="/api/users",method=RequestMethod.GET)@ResponseBody public Object users(HttpSession s){user(s);return service.users();}
  @RequestMapping(value="/api/menus/save",method=RequestMethod.POST)@ResponseBody public Object saveMenu(HttpSession s,@RequestHeader(value="X-Common-CSRF",required=false)String token,@RequestBody Map<String,Object>v){return service.saveMenu(v,saveUser(s,token));}

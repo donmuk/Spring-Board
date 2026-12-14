@@ -3,6 +3,7 @@
 <c:if test="${member != null}"><c:set var="contextPath" value="${pageContext.request.contextPath}" />
 <aside class="global-sidebar" aria-label="좌측 메뉴"><nav class="tree-menu" id="global-menu" aria-label="메뉴">
 
+<c:if test="${not empty favoriteMenus}"><details class="tree-menu__group"><summary class="tree-menu__group-title">즐겨찾기</summary><div class="tree-menu__children"><c:forEach items="${favoriteMenus}" var="favorite"><c:url var="favoriteUrl" value="${favorite.MENU_URL}"/><a class="tree-menu__link" href="${favoriteUrl}" data-workspace-menu data-menu-title="<c:out value='${favorite.MENU_NAME}'/>"><c:out value="${favorite.MENU_NAME}"/></a></c:forEach></div></details></c:if>
 <c:forEach items="${navigationMenus}" var="menu1"><c:choose>
 <c:when test="${menu1.type eq 'GROUP'}">
 <details class="tree-menu__group"><summary class="tree-menu__group-title"><c:out value="${menu1.name}" /></summary><div class="tree-menu__children">

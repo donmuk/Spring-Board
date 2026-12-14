@@ -8,7 +8,7 @@ import kr.co.controller.MenuAuthorizationInterceptor;
 import kr.co.vo.MemberVO;
 public class MenuAuthorizationTest {
  private MenuAuthorizationInterceptor interceptor;private Stub auth;
- static class Stub extends AuthorizationService{boolean menu=true,button=false,system=false;Stub(){super(new DriverManagerDataSource());}public boolean menuAllowed(String u,String c){return menu;}public boolean buttonAllowed(String u,String c){return button;}public boolean isSystemAdmin(String u){return system;}}
+ static class Stub extends AuthorizationService{boolean menu=true,button=false,system=false;Stub(){super(new DriverManagerDataSource());}public boolean menuAllowed(String u,String c){return menu;}public boolean buttonAllowed(String u,String c){return button;}public boolean isSystemAdmin(String u){return system;}public boolean isAccountActive(String u){return true;}}
  @Before public void setup(){auth=new Stub();interceptor=new MenuAuthorizationInterceptor();ReflectionTestUtils.setField(interceptor,"auth",auth);}
  private MockHttpServletRequest request(String path,boolean login){MockHttpServletRequest r=new MockHttpServletRequest("POST",path);if(login){MemberVO m=new MemberVO();m.setUserId("member");r.getSession().setAttribute("member",m);}return r;}
  @Test public void revokedButtonBlocksDirectPost()throws Exception{MockHttpServletResponse response=new MockHttpServletResponse();assertFalse(interceptor.preHandle(request("/board/delete",true),response,new Object()));assertEquals(403,response.getStatus());}

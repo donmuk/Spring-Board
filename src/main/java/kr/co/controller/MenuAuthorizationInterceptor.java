@@ -24,8 +24,8 @@ public class MenuAuthorizationInterceptor extends HandlerInterceptorAdapter {
   if(path.equals("/chords")||path.startsWith("/chords/")){boolean admin=path.equals("/chords/admin")||path.startsWith("/chords/api/admin/");menu=admin?"CHORD_ADMIN":"CHORD_LIST";if(path.equals("/chords/api/admin/save"))button="CHORD_SAVE";else if(path.matches("/chords/api/admin/sheets/[0-9]+"))button="CHORD_EDIT";else if(path.equals("/chords/view")||path.matches("/chords/api/sheets/[0-9]+"))button="CHORD_VIEW";}
   boolean common=path.startsWith("/common/");if(menu==null&&!common)return true;
   MemberVO member=(MemberVO)request.getSession().getAttribute("member");String user=member==null?null:member.getUserId();
-  boolean allowed=user!=null&&(common?auth.isSystemAdmin(user):auth.menuAllowed(user,menu));
-  if(common&&request.getMethod().equals("POST")){button=path.contains("/permissions/")?"COMMON_AUTH_SAVE":path.contains("/code/")?"COMMON_CODE_SAVE":"COMMON_MENU_SAVE";}
+  boolean allowed=user!=null&&(common?(auth.isSystemAdmin(user)&&auth.isAccountActive(user)):auth.menuAllowed(user,menu));
+  if(common&&request.getMethod().equals("POST")){button=(path.contains("/permissions/")||path.contains("/authorization/"))?"COMMON_AUTH_SAVE":path.contains("/code/")?"COMMON_CODE_SAVE":"COMMON_MENU_SAVE";}
   if(allowed&&button!=null)allowed=auth.buttonAllowed(user,button);
   if(allowed)return true;
   if(path.contains("/api/")){response.setStatus(user==null?401:403);response.setContentType("application/json;charset=UTF-8");response.getWriter().write("{\"message\":\""+(user==null?"다시 로그인해 주세요.":"이 메뉴 또는 버튼의 사용 권한이 없습니다.")+"\"}");}

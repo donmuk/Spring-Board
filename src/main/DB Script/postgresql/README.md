@@ -3,12 +3,17 @@
 | 순서 | 파일 | 용도 |
 | --- | --- | --- |
 | 1 | `schema.sql` | 빈 DB에 21개 테이블과 제약조건·인덱스·시퀀스·주석 생성 |
-| 2 | `seed.sql` | 공개용 설정·연습용 데이터 54건 및 초기 관리자 권한 |
-| 3 | `verify.sql` | 접속 DB·스키마·테이블·기본 데이터 수 확인 |
+| 2 | `authorization-20261208.sql` | 권한 테이블 9개와 업무체인·역할·Function 기준정보 생성 |
+| 3 | 애플리케이션 회원가입 | 초기 관리자로 지정할 계정을 직접 등록 |
+| 4 | `SET spring_board.bootstrap_user = '등록한_아이디';` 후 `seed.sql` | 같은 SQL 세션에서 공개 설정·연습용 데이터 54건 및 초기 관리자 권한 생성 |
+| 5 | `authorization-initial-data.sql` | 권한관리 메뉴 7개 및 조회 역할의 메뉴·버튼 연결 |
+| 6 | `verify.sql` | 접속 DB·스키마·테이블·기본 데이터·권한 구성 확인 |
+
+위 표는 **빈 DB의 신규 설치** 순서입니다. `psql`에서는 `-v ON_ERROR_STOP=1`을 지정하여 오류가 발생하면 즉시 중단하세요. `seed.sql.manifest.tsv`는 권한 확장 초기 데이터 적용 전 seed 자체의 행 수 검증용이므로 최종 메뉴 수(34건)와 다릅니다.
 
 ## 초기 관리자 준비
 
-스키마 적용과 애플리케이션 DB 연결 설정을 마친 뒤, 회원가입 화면에서 새 계정을 직접 등록합니다. DB 도구에서 다음을 실행하고 **같은 SQL 세션**에서 `seed.sql`을 실행하세요.
+새 설치에서는 먼저 `schema.sql`과 `authorization-20261208.sql`을 적용하고 애플리케이션 DB 연결 설정을 마친 뒤, 회원가입 화면에서 새 계정을 직접 등록합니다. DB 도구에서 다음을 실행하고 **같은 SQL 세션**에서 `seed.sql`을 실행하세요.
 
 ```sql
 SET spring_board.bootstrap_user = '등록한_아이디';
@@ -28,3 +33,7 @@ seed는 해당 등록 계정에 공통관리와 악보 관리자 권한을 부�
 ## 실데이터 복원
 
 공개 seed가 아닌 개인 백업을 복원할 때는 `.local/backups/<일시>/schema.sql` → `data.sql`만 순서대로 실행합니다. 같은 폴더의 manifest에는 테이블별 행 수와 SHA-256이 있습니다. seed와 실데이터 백업을 섞지 마세요. 두 종류 모두 별도 임시 PostgreSQL DB에서 실제 복원 검증했습니다.
+
+## 문서 기반 권한관리 확장
+
+기존 설치는 `authorization-20261208.sql`을 한 번 적용합니다. 새 설치는 `schema.sql` → `authorization-20261208.sql` → 앱에서 회원가입 → `seed.sql` → `authorization-initial-data.sql` 순서입니다. 권한 테이블을 먼저 만들어야 새 애플리케이션에서 회원가입이 가능합니다. 마지막 초기 데이터 스크립트가 기본 메뉴 등록 후 권한관리 메뉴와 조회 역할 매핑을 연결합니다. 테이블 9개·관리 화면 메뉴 7개를 추가하며 기존 회원 접근은 유지합니다. 상세 구조와 운영은 `docs/authorization-management.md`를 참고하세요.

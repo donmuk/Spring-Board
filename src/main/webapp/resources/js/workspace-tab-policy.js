@@ -34,6 +34,7 @@
             key += '?id=' + encodeURIComponent(id); title = '코드악보 보기';
         } else if (/^\/workspace\/menu\/\d+$/.test(relative)) title = '업무 메뉴';
         else if (/^\/common\/(menus|permissions|codes)$/.test(relative)) title = relative === '/common/menus' ? '메뉴관리' : relative === '/common/permissions' ? '사용자별 권한관리' : '공통코드관리';
+        else if (/^\/common\/authorization\/(chains|roles|functions|role-menus|role-functions|users|favorites)$/.test(relative)) title = {chains:'업무체인관리',roles:'역할관리',functions:'Function관리','role-menus':'권한별 메뉴관리','role-functions':'메뉴별 Function관리',users:'사용자별 역할관리',favorites:'사용자 즐겨찾기관리'}[relative.split('/')[3]];
         else if (/^\/household\/(income|expense|transfer|monthly|category|account|budget)$/.test(relative)) title = {income:'수입내역',expense:'지출내역',transfer:'계좌이체',monthly:'월별결산',category:'분류관리',account:'계좌관리',budget:'월별예산'}[relative.split('/')[2]];
         else if (/^\/schedule\/(calendar|tasks|repeat)$/.test(relative)) title = {calendar:'일정조회',tasks:'할 일',repeat:'반복일정'}[relative.split('/')[2]];
         else if (relative === '/member/memberUpdateView') title = '회원정보 관리';

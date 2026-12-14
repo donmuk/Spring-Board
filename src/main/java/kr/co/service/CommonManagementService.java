@@ -10,11 +10,12 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class CommonManagementService {
  private final JdbcTemplate jdbc;private final TransactionTemplate tx;private final AuthorizationService auth;
  @Inject public CommonManagementService(DataSource ds,AuthorizationService auth){jdbc=new kr.co.util.BoardJdbcTemplate(ds);tx=new TransactionTemplate(new DataSourceTransactionManager(ds));this.auth=auth;}
- public void requireAdmin(String user){if(!auth.isSystemAdmin(user))throw new SecurityException("시스템 관리자 권한이 필요합니다.");}
+ public void requireAdmin(String user){if(!auth.isAccountActive(user)||!auth.isSystemAdmin(user))throw new SecurityException("시스템 관리자 권한이 필요합니다.");}
  static String text(Map<String,Object> v,String key,int max,boolean required){String s=v.get(key)==null?"":String.valueOf(v.get(key)).trim();if((required&&s.isEmpty())||s.length()>max)throw new IllegalArgumentException(key+" 입력값을 확인해 주세요. 최대 "+max+"자입니다.");return s;}
  static long number(Object v){if(v==null||"".equals(v))return 0;try{return Long.parseLong(String.valueOf(v));}catch(Exception e){throw new IllegalArgumentException("번호·버전 입력값을 확인해 주세요.");}}
  static int sort(Object v){long n=number(v);if(n<0||n>99999)throw new IllegalArgumentException("정렬 순서는 0~99999입니다.");return (int)n;}
  static String yn(Map<String,Object> v,String key){String s=text(v,key,1,true);if(!s.equals("Y")&&!s.equals("N"))throw new IllegalArgumentException("사용 여부를 확인해 주세요.");return s;}
+ public List<Map<String,Object>> chains(){return jdbc.queryForList("SELECT * FROM MP_AUTH_CHAIN ORDER BY SORT_ORDER,CHAIN_CODE");}
  public List<Map<String,Object>> menus(){return jdbc.queryForList("SELECT * FROM MP_MENU ORDER BY MENU_DEPTH,SORT_ORDER,MENU_ID");}
  public List<Map<String,Object>> users(){return jdbc.queryForList("SELECT USERID,USERNAME FROM MP_MEMBER ORDER BY USERID");}
  public Map<String,Object> saveMenu(Map<String,Object> v,String user){requireAdmin(user);return tx.execute(status->{
@@ -22,6 +23,9 @@ public class CommonManagementService {
   String code=text(v,"code",50,true),name=text(v,"name",60,true),type=text(v,"type",5,true),url=text(v,"url",300,false),role=text(v,"role",12,true),enabled=yn(v,"enabled");
   if(!code.matches("[A-Z][A-Z0-9_]{0,49}"))throw new IllegalArgumentException("메뉴 코드는 영문 대문자·숫자·밑줄로 입력해 주세요.");
   if(!Arrays.asList("GROUP","PAGE").contains(type)||!Arrays.asList("MEMBER","CHORD_ADMIN","SYSTEM_ADMIN").contains(role))throw new IllegalArgumentException("메뉴 유형·기본 접근을 확인해 주세요.");
+  String chain=text(v,"chain",20,false);if(chain.isEmpty()){List<String> existing=jdbc.queryForList("SELECT CHAIN_CODE FROM MP_MENU WHERE MENU_ID=?",String.class,id);chain=existing.isEmpty()?"TOY":existing.get(0);}if(jdbc.queryForObject("SELECT COUNT(*) FROM MP_AUTH_CHAIN WHERE CHAIN_CODE=?",Integer.class,chain)!=1)throw new IllegalArgumentException("업무체인을 선택하세요.");
+  if(id>0&&jdbc.queryForObject("SELECT COUNT(*) FROM MP_MENU WHERE MENU_ID=? AND CHAIN_CODE=?",Integer.class,id,chain)!=1)throw new IllegalArgumentException("기존 메뉴의 체인은 변경할 수 없습니다. 해당 체인에 새 메뉴를 등록하세요.");
+  if(parentId>0&&jdbc.queryForObject("SELECT COUNT(*) FROM MP_MENU WHERE MENU_ID=? AND CHAIN_CODE=?",Integer.class,parentId,chain)!=1)throw new IllegalArgumentException("상위 메뉴는 같은 업무체인이어야 합니다.");
   int depth=1;if(parentId>0){List<Map<String,Object>> parents=jdbc.queryForList("SELECT MENU_DEPTH,MENU_TYPE FROM MP_MENU WHERE MENU_ID=? FOR UPDATE",parentId);if(parents.isEmpty()||!"GROUP".equals(parents.get(0).get("MENU_TYPE"))||parentId==id)throw new IllegalArgumentException("상위 메뉴는 다른 그룹 메뉴여야 합니다.");depth=((Number)parents.get(0).get("MENU_DEPTH")).intValue()+1;}
   if(depth>3)throw new IllegalArgumentException("메뉴는 최대 3단계까지 등록할 수 있습니다.");
   if(id>0){List<Map<String,Object>> old=jdbc.queryForList("SELECT * FROM MP_MENU WHERE MENU_ID=? FOR UPDATE",id);if(old.isEmpty())throw new IllegalArgumentException("메뉴가 없습니다.");Map<String,Object> o=old.get(0);
@@ -32,7 +36,7 @@ public class CommonManagementService {
   }else{if(code.startsWith("COMMON_"))throw new IllegalArgumentException("COMMON_은 시스템 기본 메뉴용 예약 코드입니다.");id=jdbc.queryForObject("SELECT nextval('mp_menu_seq')",Long.class);}
   if(type.equals("GROUP"))url="";else{if(url.isEmpty())url="/workspace/menu/"+id;if(!NavigationMenuService.safeUrl(url))throw new IllegalArgumentException("URL은 내부 경로만 입력할 수 있습니다.");if(jdbc.queryForObject("SELECT COUNT(*) FROM MP_MENU WHERE MENU_URL=? AND MENU_ID<>?",Integer.class,url,id)>0)throw new IllegalArgumentException("같은 화면 URL을 가진 메뉴가 이미 있습니다.");}
   List<Map<String,Object>> exists=jdbc.queryForList("SELECT MENU_ID FROM MP_MENU WHERE MENU_ID=?",id);Object parent=parentId==0?null:parentId,pdepth=parentId==0?null:depth-1;
-  if(exists.isEmpty())jdbc.update("INSERT INTO MP_MENU(MENU_ID,PARENT_ID,PARENT_DEPTH,MENU_DEPTH,MENU_CODE,MENU_NAME,MENU_TYPE,MENU_URL,SORT_ORDER,ENABLED_YN,ACCESS_ROLE,DESCRIPTION) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",id,parent,pdepth,depth,code,name,type,url.isEmpty()?null:url,sort(v.get("sortOrder")),enabled,role,text(v,"description",1000,false));
+  if(exists.isEmpty())jdbc.update("INSERT INTO MP_MENU(MENU_ID,PARENT_ID,PARENT_DEPTH,MENU_DEPTH,MENU_CODE,MENU_NAME,MENU_TYPE,MENU_URL,SORT_ORDER,ENABLED_YN,ACCESS_ROLE,DESCRIPTION,CHAIN_CODE) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",id,parent,pdepth,depth,code,name,type,url.isEmpty()?null:url,sort(v.get("sortOrder")),enabled,role,text(v,"description",1000,false),chain);
   else if(jdbc.update("UPDATE MP_MENU SET PARENT_ID=?,PARENT_DEPTH=?,MENU_DEPTH=?,MENU_NAME=?,MENU_TYPE=?,MENU_URL=?,SORT_ORDER=?,ENABLED_YN=?,ACCESS_ROLE=?,DESCRIPTION=?,UPDATED_AT=CURRENT_TIMESTAMP,VERSION_NO=VERSION_NO+1 WHERE MENU_ID=? AND VERSION_NO=?",parent,pdepth,depth,name,type,url.isEmpty()?null:url,sort(v.get("sortOrder")),enabled,role,text(v,"description",1000,false),id,version)!=1)throw new ConcurrentModificationException("다른 화면에서 메뉴가 수정되었습니다. 다시 조회해 주세요.");
   return jdbc.queryForMap("SELECT * FROM MP_MENU WHERE MENU_ID=?",id);
  });}

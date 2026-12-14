@@ -25,10 +25,12 @@ Java 8, Spring MVC, MyBatis, PostgreSQL 기반 개인 관리 웹 애플리케이
 PostgreSQL 계정과 빈 `board` DB를 먼저 생성하고, 해당 DB의 소유 계정으로 연결합니다. 초기화 SQL은 [PostgreSQL 스크립트 안내](src/main/DB%20Script/postgresql/README.md)를 따르세요.
 
 1. `schema.sql`: 21개 테이블, 제약조건, 인덱스, 시퀀스, 테이블·컬럼 주석 생성
-2. Spring-Board를 실행하고 회원가입 화면에서 자신의 계정을 등록
-3. SQL 세션에서 `SET spring_board.bootstrap_user = '등록한_아이디';` 실행
-4. 같은 세션에서 `seed.sql` 실행: 메뉴·버튼·기본 공통코드·직접 만든 연습용 악보와 초기 관리자 권한 구성
-5. `verify.sql`로 스키마 및 초기 데이터 확인
+2. `authorization-20261208.sql`: 권한관리 테이블 9개와 업무체인·Function 기준정보 생성
+3. Spring-Board를 실행하고 회원가입 화면에서 자신의 계정을 등록
+4. SQL 세션에서 `SET spring_board.bootstrap_user = '등록한_아이디';` 실행
+5. 같은 세션에서 `seed.sql` 실행: 메뉴·버튼·기본 공통코드·직접 만든 연습용 악보와 초기 관리자 권한 구성
+6. `authorization-initial-data.sql`로 기본 메뉴에 권한관리 화면과 조회 역할을 연결
+7. `verify.sql`로 스키마 및 초기 데이터 확인
 
 초기 데이터에는 실제 회원정보·비밀번호 해시·게시글·첨부파일·가계부·일정이 없습니다. 기존 설정 테이블에 데이터가 있으면 seed는 중단하며 덮어쓰지 않습니다. 운영 DB에 초기화 SQL을 반복 적용하지 마세요.
 
@@ -54,6 +56,9 @@ Maven 빌드에는 DB 접속이 필요 없는 컨트롤러·권한 테스트가 
 | `PostgresDataScripts.java backup <.local/path/data.sql>` | 전체 데이터 INSERT·시퀀스 상태와 검증 manifest를 비공개 로컬 파일로 생성 |
 | `PostgresScriptCheck.java <schema.sql> <data.sql>` | 새 임시 검증 DB에서 SQL 복원 및 행 수·해시 검사 후 해당 임시 DB만 정리 |
 | `PostgresIntegrationCheck.java <admin-id>` | PostgreSQL 기준 주요 업무와 게시글·첨부·댓글 통합 검증 |
+| `PostgresPermissionCheck.java <admin-id>` | 역할·메뉴·버튼·기간·즐겨찾기 권한 시나리오 검사 후 롤백 |
+
+신규 설치 SQL 전체 검증은 `PostgresScriptCheck <schema.sql> <seed.sql> <authorization-20261208.sql> <authorization-initial-data.sql>` 순서로 실행합니다. seed 행 수를 먼저 확인한 뒤 권한관리 초기 데이터를 적용하며, 임시 DB만 생성·삭제합니다.
 
 도구는 환경변수·JVM 속성 또는 사용자 전용 연결설정을 사용합니다. Oracle 이전 때만 별도로 확보한 Oracle JDBC 드라이버와 비공개 Oracle 설정이 필요하며, 드라이버와 접속설정은 저장소·WAR에 넣지 않습니다. `PostgresScriptCheck`는 현재 PC의 비공개 `~/.spring-board/postgres-admin.password`를 사용해 검증용 임시 DB를 만듭니다. 다른 서버에서는 별도 검증 환경에서 실행하세요.
 
@@ -65,4 +70,8 @@ Maven 빌드에는 DB 접속이 필요 없는 컨트롤러·권한 테스트가 
 
 ## 저장소 정리 범위
 
-`target/`, 중복 실행 JAR, Oracle JDBC 바이너리·이전 완료한 Oracle DDL/검증 도구, 미참조 리소스는 Git 추적에서 제외했습니다. 기존 로컬 파일과 실행 중인 서버는 보존했습니다. Maven 프로젝트 파일, 사용 중인 JSP·CSS·공통 JS와 무료 라이브러리·라이선스는 유지합니다. 과거 커밋 이력은 재작성하지 않습니다.
+`target/`, Oracle JDBC 바이너리·이전 완료한 Oracle DDL은 Git 추적에서 제외합니다. 중복 실행 JAR, 이전 완료한 검증 도구·과거 DB 연결 테스트, 미참조 JSP·CSS·JS와 불필요한 Maven 의존성·실행 설정은 제거했습니다. 개인 백업과 실행 중인 서버는 보존합니다. Maven 프로젝트 파일, 사용 중인 JSP·CSS·공통 JS와 무료 라이브러리·라이선스는 유지합니다. 과거 커밋 이력은 재작성하지 않습니다.
+
+## 시스템 권한관리 확장
+
+공통관리에서 업무체인, 역할, Function, 권한별 메뉴, 메뉴별 Function, 사용자별 역할·기간·체인 참여 및 즐겨찾기를 관리합니다. 기존 회원은 LEGACY 기본 접근을 유지하며 ROLE 적용을 선택한 사용자부터 역할 허용 목록으로 제한합니다. 기존 설치는 데이터 백업 후 `authorization-20261208.sql`만 한 번 적용합니다. 화면·관계·운영 절차는 [권한관리 적용 안내](docs/authorization-management.md)를 참고하세요.
